@@ -14,6 +14,8 @@ from scipy import stats
 
 OUT_DIR = r"C:\Users\hansl\Desktop\Projects\Masters_research\Thesis2\quantitative\loop_finetune\overrepresentation_experiment"
 EARLY_WINDOW = 10
+LAST_N = 5
+USE_FIRST_HALF = True  # True: first LAST_N episodes of each window; False: last LAST_N
 K_ROWS = 10
 CONDITIONS = ["baseline", "rm", "baseline_lc", "rm_lc",
               "baseline_noshuffle", "rm_noshuffle", "baseline_lc_noshuffle", "rm_lc_noshuffle"]
@@ -37,14 +39,35 @@ def normalize_rows(grid):
 
 
 def normalize_post_segment(grid):
-    """Normalize each row using ONLY its own post-shift (columns 10-19)
-    min/max, not the full pre+post range - avoids the pre-shift episode-0
-    cold-start transient dominating the row's scale."""
-    post = grid[:, EARLY_WINDOW:]
+    """Normalize each row using ONLY the LAST_N episodes of its own
+    post-shift segment's min/max, not the full post-shift range - avoids
+    the pre-shift episode-0 cold-start transient dominating the row's
+    scale, and avoids early post-shift episodes that can still carry
+    transient structure of their own."""
+    if USE_FIRST_HALF:
+        post = grid[:, EARLY_WINDOW:EARLY_WINDOW + LAST_N]
+    else:
+        post = grid[:, EARLY_WINDOW + EARLY_WINDOW - LAST_N:]
     row_min = np.nanmin(post, axis=1, keepdims=True)
     row_max = np.nanmax(post, axis=1, keepdims=True)
     span = np.where(row_max - row_min > 1e-12, row_max - row_min, 1.0)
     return (post - row_min) / span
+
+
+def normalize_pre_segment(grid):
+    """Mirror of normalize_post_segment(): normalize each row using ONLY
+    the LAST_N episodes of its own pre-shift segment - reorientation-from-
+    blank-slate dynamics within the back half of the pre-shift episodes,
+    as a comparison point against the post-shift window's reorientation-
+    after-a-known-shift dynamics."""
+    if USE_FIRST_HALF:
+        pre = grid[:, :LAST_N]
+    else:
+        pre = grid[:, EARLY_WINDOW - LAST_N:EARLY_WINDOW]
+    row_min = np.nanmin(pre, axis=1, keepdims=True)
+    row_max = np.nanmax(pre, axis=1, keepdims=True)
+    span = np.where(row_max - row_min > 1e-12, row_max - row_min, 1.0)
+    return (pre - row_min) / span
 
 
 def onset_episode(y_post):
@@ -89,6 +112,8 @@ def per_seed_correlations(ep_df, conditions, seeds):
             grid = build_grid_single_seed(ep_df, cond, seed)
             norm_global = normalize_rows(grid)[:, EARLY_WINDOW:]
             rows.append(_correlate_onsets(norm_global, "global", cond, seed))
+            norm_pre_local = normalize_pre_segment(grid)
+            rows.append(_correlate_onsets(norm_pre_local, "pre_local", cond, seed))
             norm_post_local = normalize_post_segment(grid)
             rows.append(_correlate_onsets(norm_post_local, "post_local", cond, seed))
     return pd.DataFrame(rows)

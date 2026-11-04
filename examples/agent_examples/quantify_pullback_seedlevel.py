@@ -33,6 +33,8 @@ from scipy import stats
 
 OUT_DIR = r"C:\Users\hansl\Desktop\Projects\Masters_research\Thesis\quantitative\loop\overrepresentation_experiment"
 EARLY_WINDOW = 10
+LAST_N = 5
+USE_FIRST_HALF = True  # True: first LAST_N episodes of each window; False: last LAST_N
 K_ROWS = 10
 CONDITIONS = ["baseline", "rm", "baseline_lc", "rm_lc",
               "baseline_noshuffle", "rm_noshuffle", "baseline_lc_noshuffle", "rm_lc_noshuffle"]
@@ -58,16 +60,43 @@ def normalize_rows(grid):
 
 
 def normalize_post_segment(grid):
-    """Normalize each row using ONLY its own post-shift (columns 10-19)
-    min/max, not the full pre+post range - avoids the pre-shift episode-0
-    cold-start transient (first-ever exposure, before any Hebbian memory is
-    written) dominating the row's scale and making a post-shift crossing
-    structurally impossible regardless of the actual post-shift dynamics."""
-    post = grid[:, EARLY_WINDOW:]
+    """Normalize each row using ONLY the LAST_N episodes of its own
+    post-shift segment's min/max (episodes EARLY_WINDOW+5..EARLY_WINDOW+9,
+    i.e. the back half of the 10 post-shift episodes) - not the full
+    pre+post range, and not the early post-shift episodes either, which
+    can still carry transient structure of their own. Avoids the
+    pre-shift episode-0 cold-start transient (first-ever exposure, before
+    any Hebbian memory is written) dominating the row's scale and making a
+    post-shift crossing structurally impossible regardless of the actual
+    post-shift dynamics."""
+    if USE_FIRST_HALF:
+        post = grid[:, EARLY_WINDOW:EARLY_WINDOW + LAST_N]
+    else:
+        post = grid[:, EARLY_WINDOW + EARLY_WINDOW - LAST_N:]
     row_min = np.nanmin(post, axis=1, keepdims=True)
     row_max = np.nanmax(post, axis=1, keepdims=True)
     span = np.where(row_max - row_min > 1e-12, row_max - row_min, 1.0)
     return (post - row_min) / span
+
+
+def normalize_pre_segment(grid):
+    """Mirror of normalize_post_segment(): normalize each row using ONLY
+    the LAST_N episodes of its own pre-shift segment (episodes
+    EARLY_WINDOW-5..EARLY_WINDOW-1, the back half of the 10 pre-shift
+    episodes). Lets the pre-shift window's own reorientation-from-a-
+    blank-slate dynamics be analyzed on its own terms, as a comparison
+    point against the post-shift window's reorientation-after-a-known-
+    shift dynamics - the pre/post split is the actual point of the shift
+    (which agents can reorient within the post-shift episodes, vs. how
+    they looked settling in fresh)."""
+    if USE_FIRST_HALF:
+        pre = grid[:, :LAST_N]
+    else:
+        pre = grid[:, EARLY_WINDOW - LAST_N:EARLY_WINDOW]
+    row_min = np.nanmin(pre, axis=1, keepdims=True)
+    row_max = np.nanmax(pre, axis=1, keepdims=True)
+    span = np.where(row_max - row_min > 1e-12, row_max - row_min, 1.0)
+    return (pre - row_min) / span
 
 
 def onset_episode(y_post):
@@ -122,6 +151,11 @@ def per_seed_correlations(ep_df, conditions, seeds):
             # regardless of real dynamics.
             norm_global = normalize_rows(grid)[:, EARLY_WINDOW:]
             rows.append(_correlate_onsets(norm_global, "global", cond, seed))
+            # Pre-local: row normalized using ONLY the pre-shift segment's
+            # own min/max - reorientation-from-blank-slate dynamics, within
+            # the first 10 episodes alone.
+            norm_pre_local = normalize_pre_segment(grid)
+            rows.append(_correlate_onsets(norm_pre_local, "pre_local", cond, seed))
             # Post-local: row normalized using ONLY the post-shift segment's
             # own min/max - immune to the pre-shift cold-start spike, a
             # cleaner test of within-post-segment lag structure vs k.

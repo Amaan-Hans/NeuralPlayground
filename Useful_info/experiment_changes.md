@@ -1255,3 +1255,493 @@ later).
   proxy test, superseded by the full apples-to-apples no-shuffle campaign
   result above once `reward_modulated` finished training.
 provided.
+
+## Update 2026-10-31: decoy-tiled loop-probe campaign analyzed end to end,
+## loop-finetune extended to decoy checkpoints, a real bug found and fixed
+## in the pullback-heatmap seed-level methodology (reversing one finding),
+## and decoy-tiling found to break the value-decoding ceiling that made
+## the original campaign's Table 3 invalid
+
+### Decoy-tiled campaign (`*_decoytile`, all remainder/filler ring states
+tiled with one fixed decoy object id instead of varied random fillers)
+analyzed with the same pipeline used for the original 40-run loop campaign
+
+`aggregate_loop_ring_results_decoytile.py` -> `plot_loop_cycle_decoytile.py`
+-> `write_loop_report_decoytile.py` (identical logic to the originals,
+`LOOP_DIR` repointed at `Thesis2/quantitative/loop`; the write-up script
+deliberately omits the value-decoding table, since that test had not been
+run against decoy checkpoints yet at the time - see below, now added).
+
+**Categorization accuracy jumps sharply under decoy-tiling in almost every
+condition** (`compare_accuracy_decoy_vs_original.py`, no rerun - both
+`accuracy_summary.csv` files already existed). Overall mean accuracy across
+the 4 categories, pre+post pooled, orig -> decoy:
+
+| condition | orig | decoy | delta |
+|---|---|---|---|
+| baseline | 0.370 | 0.746 | +0.375 |
+| rm | 0.463 | 0.878 | +0.415 |
+| baseline_lc | 0.338 | 0.981 | +0.643 |
+| rm_lc | 0.450 | 0.993 | +0.542 |
+| baseline_noshuffle | 0.557 | 0.890 | +0.333 |
+| **rm_noshuffle** | 0.572 | **0.505** | **-0.067** |
+| baseline_lc_noshuffle | 0.538 | 0.763 | +0.225 |
+| rm_lc_noshuffle | 0.668 | 0.711 | +0.043 |
+
+A fixed, uniform filler identity makes the ring far easier to categorize
+almost everywhere (removing random-filler noise helps categorization) -
+except `rm_noshuffle`, the one condition that *regresses*. This lines up
+with a broader noshuffle+RM-specific anomaly found later the same session
+(see pullback findings below) - still unexplained, flagged as a pattern
+worth a dedicated follow-up rather than a coincidence.
+
+### Loop-finetune extended: decoy-checkpoint cluster jobs, and a from-scratch
+probe/pullback analysis of the existing non-decoy seed-42 loop-finetune run
+
+Submitted the same 8-condition loop-finetune recipe (`submit_loop_finetune.py`,
+new `--base decoytile` flag added, `CAMPAIGNS_DECOYTILE` dict added
+alongside the existing `CAMPAIGNS`) from the decoy-tiled seed-42
+checkpoints - jobs **79400-79407** (baseline through rm_lc_noshuffle), all
+confirmed COMPLETED on cluster. Output at
+`experiments/random/seed_42_loop_finetune_decoytile/<cond>/` - **not yet
+downloaded locally** (no instruction to yet).
+
+Separately, downloaded and fully analyzed the 8 **non-decoy** seed-42
+loop-finetune final checkpoints (already-completed jobs from a prior
+session) to `Thesis2/loop_finetune_seed42/<cond>/`, using new scripts
+`probe_loop_ring_all_loopfinetune.py` (full 500-episode ring probe),
+`check_pullback_overtime_loopfinetune.py` + `plot_pullback_heatmap_loopfinetune.py`
+(pooled pullback heatmap) and `quantify_pullback_seedlevel_loopfinetune.py`
+(seed-level correlation, n=1 seed since only seed 42 exists for this
+experiment). Loop-finetune continues REAL gradient+Hebbian+TD training
+(`agent.update()`, not frozen inference) through a value-block shift at
+episode 500, for 1000 episodes total. Result: no clean pullback signal in
+any of the 8 conditions (see below).
+
+### Pullback heatmap: a real methodology bug found and fixed, reversing one
+previously-reported finding
+
+The pullback heatmap pipeline (`check_pullback_overtime*.py` ->
+`plot_pullback_heatmap*.py`) pools across 5 seeds by averaging
+`k{k}_activity` **before** row-normalizing. User raised the concern that
+this could manufacture a smooth "diagonal pullback band" purely from
+pooling, even if no individual seed shows a real lag (5 seeds each
+settling at a different, possibly random episode would pool into something
+that looks gradual). Built `quantify_pullback_seedlevel*.py` (one script
+per campaign: original/decoytile/loopfinetune) to test this directly: for
+each (condition, seed) alone, build the row-normalized 10(k)x20(episode)
+grid, find each row's post-shift "onset" (interpolated episode where
+activity first crosses 0.5), then Pearson/Spearman-correlate k vs onset
+across the 10 rows within that one seed. A real per-seed pullback shows a
+consistent **positive** correlation (farther-from-reward rows settle
+later).
+
+**Bug, caught by the user directly questioning an unexpected result**
+("how can the correlation be NaN if we never saw that before, and this is
+the short probe, right?"): the first version normalized each row using the
+row's GLOBAL (full pre+post) min/max. A pre-shift **episode-0 cold-start
+transient** (the very first-ever exposure to the ring, before any Hebbian
+memory has been written - confirmed directly: seed 42 baseline k=1,
+pre-episode-0 = 1.80 vs. everything else pre+post = 1.06-1.18) dominates
+that row's scale and makes a post-shift crossing structurally impossible
+regardless of real post-shift dynamics - producing near-100% NaN rates
+that were themselves an artifact of the metric, not evidence against
+pullback. This never showed up in the pooled heatmap image because that
+pipeline is a pure continuous color-normalization with no threshold
+crossing, so it has no analogous undefined case.
+
+**Fix**: added `normalize_post_segment()` - normalizes each row using
+*only* its own post-shift (10-episode) segment's min/max, immune to the
+cold-start spike. Both the old ("global") and fixed ("post_local") variants
+are now computed and saved (`norm` column in `pullback_seedlevel_correlations.csv`)
+- **`post_local` is the valid metric; `global` is kept only for
+comparison/audit.**
+
+**Corrected per-campaign results (`post_local`):**
+- **Original campaign** (5 seeds, frozen weights): weak/mixed, mean r per
+  condition ranges -0.21 to +0.22 across the 8 conditions. Pooled (36 valid
+  condition-seed pairs): mean r=0.029, SEM=0.054, t=0.54, p=0.60 - **no
+  clear pullback signal either way.**
+- **Decoy-tiled campaign** (5 seeds, frozen weights): **a real, fairly
+  consistent per-seed pullback signature in 6/8 conditions** - baseline
+  (mean r=0.59, 4/5 seeds positive), rm (0.53, 4/5), baseline_lc (0.54,
+  4/5), rm_lc (0.48, 4/5), baseline_noshuffle (0.47, 4/5),
+  baseline_lc_noshuffle (0.49, 2/3). Several individual seeds strongly
+  significant (e.g. rm seed7 r=0.96 p<0.0001, baseline_lc seed1 r=0.95
+  p<0.0001). Pooled across all 36 valid pairs: **mean r=0.395,
+  SEM=0.087, t=4.54, p=6.4e-5 - statistically significant.**
+  **Correction to an earlier (buggy-metric) report**: that version claimed
+  `rm` showed a significant *negative* correlation here - that was the
+  cold-start artifact; the corrected result for `rm` is clearly
+  *positive* (mean r=0.533). Exceptions: both RM-noshuffle variants
+  (`rm_noshuffle` mean r=0.01, `rm_lc_noshuffle` mean r=-0.12) show no
+  clean signal - consistent with the noshuffle+RM anomaly noted above and
+  in the decoytile-loop-probe findings.
+- **Loop-finetune campaign** (seed 42 only): weak/mixed across all 8
+  conditions, no condition clearly positive. Pooled (8 pairs, n=1 seed
+  each): mean r=-0.095, t=-0.87, p=0.41 - **no evidence that training
+  through the shift (vs. frozen inference) produces a cleaner pullback.**
+
+**A statistical-power question the user raised and its answer, for the
+record**: each seed's probe batches 16 environments (`BATCH_SIZE=16`)
+sharing identical trained weights and identical scripted trajectory/object
+layout, differing only by forward-pass sampling noise - they are **not**
+independent replicates, and were already averaged together before any
+k-activity series was built, so there is no hidden n=5x16 underlying the
+seed-level correlation numbers above (treating the 16 as independent would
+be pseudoreplication). The correct unit of independence for cross-seed
+inference is the seed itself (= one independently-trained network) -
+directly analogous to using "number of animals," not "number of
+trials/cells," as n in rodent electrophysiology (session-averaging within
+an animal before any cross-animal statistic). n=5 seeds with a consistent
+effect direction (decoytile: 69% of all 36 valid pairs positive, t=4.54,
+p=6.4e-5) is methodologically comparable in rigor to typical small-n
+rodent studies, not inflated by the within-seed batch size.
+
+### Follow-up: localizing the pullback signal within the 10-episode windows
+(`quantify_pullback_window_breakdown.py`), and a cold-start artifact found
+in the earliest sub-window
+
+The `post_local`/`pre_local` numbers above use the FULL 10 episodes of
+each window. Splitting each window into its first 5 and last 5 episodes
+(4 segments total: `before_first5`=pre episodes 0-4, `before_last5`=pre
+5-9, `after_first5`=post 10-14, `after_last5`=post 15-19) localizes the
+decoy-tiled campaign's pullback signal sharply: **`after_first5` is the
+only segment that is significant** (pooled mean r=0.319, n=37, t=3.65,
+p=0.0008) - essentially the same magnitude as the full-10-episode result
+(r=0.395), while `before_first5` (r=0.027), `before_last5` (r=-0.056) and
+`after_last5` (r=0.021) are all null. **5 of 8 conditions
+(baseline/rm/rm_lc/baseline_noshuffle/baseline_lc) show their single
+clearest value in `after_first5`**, up to baseline_noshuffle's 0.544; the
+two rm_noshuffle conditions never show a positive effect in any segment,
+consistent with that pair's recurring anomaly throughout this campaign.
+This is a clean, well-localized result: the recovery transient lives
+specifically in the first 5 episodes right after the shift, exactly where
+reorientation dynamics should be, and is gone by the time the window
+settles (episodes 15-19) and absent entirely when there's no shift to
+recover from (the pre-shift window). The original campaign shows no such
+localization (its one weak significant column, `after_last5` r=0.143,
+p=0.0017, is in the wrong segment to read as reorientation, and
+`before_last5` is only borderline, p=0.055) and loop-finetune (seed 42
+only) shows no pattern anywhere (all p>0.23) - the localized signature
+looks specific to decoy-tiling, not a generic property of the probe setup.
+
+**`before_first5` investigated and found to be an invalid segment,
+regardless of campaign** (caught by the user asking "investigate the NaN -
+I think the first one is spiking it and flattening the rest" - exactly
+right). Directly confirmed: episode 0 (the agent's very first exposure
+right after placement) is a generic, uniform transient - the SAME height
+across every k (ring position), not k-dependent at all. In the original
+campaign, **10/10 rows, every seed**, have their max at episode 0; in the
+decoy-tiled campaign, **9/10 rows typically do**, with one row (often the
+farthest-from-reward k) escaping it. Row-normalizing a window that
+includes episode 0 makes every row trivially cross 0.5 at onset=0, which
+leaves no variance across k to correlate: in the original campaign this
+makes the Pearson correlation mathematically undefined (NaN - all 10
+onsets tied at exactly 0); in decoy-tiled it survives only because one row
+breaks the tie, giving a value driven by that single outlier rather than a
+real distributed k-dependent pattern (consistent with it averaging out
+near zero regardless, mean r=0.027, p=0.79 - not real signal either, just
+a less-degenerate version of the same artifact). **`before_first5`'s
+NaN/near-zero values should be disregarded as uninterpretable, not read as
+"no pullback in the pre-shift window" either way** - `before_last5`,
+`after_first5`, and `after_last5` all exclude episode 0 and are unaffected.
+
+### Value-decodability on decoy checkpoints: the ceiling breaks, and a real
+reward-modulation effect becomes visible underneath it
+
+The original campaign's `has_value` probe (`probe_loop_value_decoding.py`)
+was already flagged invalid in `write_loop_report.py`'s own caveat:
+landmarks sit at the exact same 5 fixed ring positions in every
+env/seed/condition, so a classifier separates landmark rows from control
+rows on pure position alone, never touching value - and the original's
+numbers are a textbook fingerprint of this: **accuracy/balanced_accuracy/AUC
+= exactly 1.000, rate_rm_real = exactly 1.000, rate_bl_real = exactly 0.000,
+in all 8 of 8 rows**, no exceptions.
+
+Ran the decoy-tiled equivalent (`probe_loop_value_decoding_decoytile.py`,
+same recipe, campaigns repointed at the 4 decoytile sub-campaigns; 80
+whole-room snapshot probe runs, 8 conditions x 5 seeds x 2 halves). Landmark
+*positions* are unaffected by decoy-tiling (confirmed:
+`loop_landmark_positions()` reads them straight from `params.dict`,
+decoy-tiling only changes filler-slot identity) - so the same ceiling was
+expected to reappear for the same structural reason. **It did not.**
+Decoy-tiling, by making every filler state identical instead of randomly
+varied, apparently removes whatever made pure-position decoding trivial in
+the original, and the result is no longer saturated:
+
+| rotation | LC | half | accuracy | rm_real | bl_real |
+|---|---|---|---|---|---|
+| ON | no | pre | 0.875 | 0.956 | 0.493 |
+| ON | no | post | 0.880 | 0.935 | 0.413 |
+| ON | yes | pre | 0.889 | 0.900 | 0.359 |
+| ON | yes | post | 0.869 | 0.942 | 0.456 |
+| OFF | no | pre | 0.942 | 0.925 | 0.162 |
+| OFF | no | post | 0.938 | 0.961 | 0.194 |
+| OFF | yes | pre | 0.933 | 0.950 | 0.211 |
+| OFF | yes | post | 0.920 | 0.961 | 0.275 |
+
+`rate_rm_real` (0.90-0.96) stays well above `rate_bl_real` (0.16-0.49) in
+**every single row** - the reward-modulated network's landmarks are
+consistently more decodable than baseline's matched controls. Unlike the
+original's flat 1.0/0.0 artifact, this spread is a real, non-trivial
+signal, not pure-position decoding (comparison script:
+`compare_value_decoding_decoy_vs_original.py`, no rerun needed on the
+original side; output saved to
+`Thesis2/quantitative/loop/value_decoding_compare_decoy_vs_original.csv`).
+**Open question, not yet investigated**: *why* decoy-tiling breaks the
+position-ceiling mechanically (making fillers uniform rather than varied
+would naively seem more likely to make position decoding easier, not
+harder) - worth a dedicated follow-up rather than assuming the obvious
+explanation.
+
+### New diagnostic/analysis scripts this update (all in
+`examples/agent_examples/`)
+
+- `aggregate_loop_ring_results_decoytile.py` / `plot_loop_cycle_decoytile.py`
+  / `write_loop_report_decoytile.py` - decoytile campaign's accuracy/cycle
+  report pipeline (mirrors the original campaign's exactly).
+- `compare_accuracy_decoy_vs_original.py` - categorization-accuracy
+  decoy-vs-original comparison table.
+- `probe_loop_value_decoding_decoytile.py` - the 80-run decoytile
+  value-decoding probe.
+- `compare_value_decoding_decoy_vs_original.py` - value-decodability
+  decoy-vs-original comparison table.
+- `submit_loop_finetune.py` - added `--base {original,decoytile}` and
+  `CAMPAIGNS_DECOYTILE`, to launch loop-finetune from either checkpoint set.
+- `probe_loop_ring_all_loopfinetune.py` - full ring probe on loop-finetune
+  checkpoints.
+- `check_pullback_overtime_decoytile.py` / `check_pullback_overtime_loopfinetune.py`
+  and `plot_pullback_heatmap_decoytile.py` / `plot_pullback_heatmap_loopfinetune.py`
+  - pooled pullback-overtime + heatmap pipeline, repointed at the decoytile
+  and loop-finetune campaigns respectively.
+- `quantify_pullback_seedlevel.py` / `_decoytile.py` / `_loopfinetune.py` -
+  the seed-level onset-correlation methodology (includes the
+  `normalize_post_segment()` bug fix described above; `global`,
+  `pre_local`, and `post_local` variants all saved per-row via the `norm`
+  column; `LAST_N`/`USE_FIRST_HALF` constants control which 5-episode half
+  of each window `pre_local`/`post_local` use).
+- `quantify_pullback_window_breakdown.py` - splits each window into its
+  first-5/last-5 episodes in one pass (4 segments:
+  `before_first5`/`before_last5`/`after_first5`/`after_last5`), the
+  analysis that localized the decoy-tiled campaign's pullback signal to
+  `after_first5` and found the `before_first5` cold-start artifact above.
+
+## Update 2026-11-04: two more pullback-scoring methods tried (direct
+settled-gap, raw slope) - they disagree with the onset-crossing method and
+with each other; not yet reconciled
+
+Two simplifications of the onset-crossing method (`quantify_pullback_window_breakdown.py`)
+were tried, per request to make the test "simply see if theres a direct
+relationship pulling place field activity back." Both use the same 4
+segments (`before_first5`/`before_last5`/`after_first5`/`after_last5`,
+`before_first5` starting at episode 1 to dodge the cold-start artifact).
+
+- **`quantify_pullback_direct.py`** - no onset/threshold machinery at all.
+  Each row's mean activity in a window is compared directly to its own
+  known *settled* level (from `pullback_overtime_baseline.csv`, averaged
+  over the full 250-episode probe): `gap = (settled - window_mean) /
+  settled`. Correlates k vs. gap. Decoytile result: `after_first5` is
+  **not significant** (r=0.069, p=0.39) - contradicts the onset-crossing
+  headline finding for that same segment/campaign. The only significant
+  segment here is `before_last5` (r=0.213, n=40, p=0.0035), i.e. a
+  pre-shift effect, not a post-shift recovery effect. Original campaign:
+  null everywhere (p=0.16-0.93), consistent with onset-crossing's null
+  finding there.
+- **`quantify_pullback_slope.py`** - simplest version: fit the linear
+  slope of each row's own raw activity vs. episode within the window,
+  normalize by the row's own mean (`relative_slope = slope / mean`), then
+  correlate k vs. relative_slope. No external reference at all - purely
+  "is this row still rising over time." Decoytile result: `after_first5`
+  is significant but **negative** (pooled r=-0.553, n=40, t=-9.33, p≈0;
+  37/40 rows negative) - the opposite sign from onset-crossing's positive
+  finding in the same segment. Confirmed not a pooling artifact: 7/8
+  conditions individually significant in the same direction, and a
+  config-level test (n=8, one point per condition = mean of its 5 seeds)
+  still gives p=0.0002. Mechanistically this reads as "near-reward
+  positions rise fastest right after the shift, far positions are still
+  nearly flat" - i.e. activity is NOT lagging most at long range, it's
+  rising fastest at short range, which is a different claim from "pullback
+  propagates outward from reward." Original campaign: null everywhere
+  (p>0.05, `before_last5` borderline at p=0.0518).
+
+**Status: unreconciled.** Three methods, three different answers for the
+same decoytile `after_first5` segment (positive / null / negative). Most
+likely explanation under consideration: the shift is only 1 ring-step, so
+the new landmark at distance-1 from the new reward sits at the exact old
+reward location (`new_landmark_pos(d=1) = (reward_idx+1) - 1 = reward_idx`,
+confirmed algebraically from `value_block()`) - near-reward rows may carry
+over leftover reinforcement from having recently *been* the reward, which
+could produce a fast-rising-near / slow-rising-far pattern (slope method)
+without that implying a genuine outward-propagating "pullback" (onset
+method) or without the window-mean ever closing the gap to its settled
+value within 5 episodes (direct-gap method). Not yet resolved; a
+larger-shift variant would be needed to separate "distance from new
+reward" from "recency of having been the reward," and none was run in
+this project. Treat the onset-crossing `after_first5` finding as the one
+with the most analysis behind it, but not as settled - pending the above.
+
+## Update 2026-11-04: design rationale - why value is injected into the
+sensory code (`x_c`) for inference only, and never added to the generative
+prediction target
+
+Documenting the reasoning behind a design choice in Change 2 (TD value
+written into a dedicated `x_c` dimension) that was questioned directly:
+should value also have been added to what the generative pathway predicts
+(`gen_x` / `x_p_logits`, currently object identity only, `n_x=45`)?
+
+**Checked against the actual code, not just design intent:**
+- Value is not a prediction target anywhere. `gen_x` predicts only the raw
+  one-hot object identity; there is no value slot in `x_p_logits`.
+- Value also does not drive behaviour. Action selection in
+  `whittington_2020.py` (`np.random.choice(len(arrow))`, ~line 665) is
+  uniform-random over allowed directions (or scripted, for the ring
+  probes) in both baseline and reward-modulated conditions - confirmed by
+  reading `batch_act()`, whose own docstring says the base model executes
+  one of the four actions "with equal probability." There is no
+  value-weighted policy anywhere in this codebase.
+
+So the only causal channel `V` has is: TD computes it from reward + held-
+landmark identity -> it's written into `x_c` -> whatever happens to it
+downstream is entirely shaped by losses that have nothing to do with value
+(object-identity reconstruction, grid/place generative-vs-inferred
+consistency). Nothing in the loss function would notice or object if the
+network discarded it entirely.
+
+**Conclusion: this was the right call, for two separable reasons.**
+1. *Keeps the test honest.* If value were an explicit prediction target,
+   the network would be forced to represent it well by construction, and
+   any later finding ("value is decodable from place cells") would be
+   close to circular - the loss function was built around it being
+   predictable. Keeping value outward-facing-only-as-an-input instead
+   tests whether the network *chooses* to recruit an affordance it was
+   never required to use, which is what the reward-modulation results in
+   this project actually show (e.g. `rate_rm_real` consistently above
+   `rate_bl_real` in the decoytile value-decoding table above) - a
+   genuine emergent finding, not an engineered one.
+2. *Keeps the biological claim conservative.* Putting value into the
+   generative/predictive pathway - the part of TEM that stands in for the
+   entorhinal-hippocampal predictive loop - would be implicitly modelling
+   hippocampus itself as computing/forecasting reward value, which is a
+   stronger and more contestable claim than the literature supports.
+   Reward-related modulation of hippocampal firing (place-field skewing
+   toward reward, overrepresentation near reward zones) is well
+   documented, but is generally attributed to hippocampus being
+   *modulated by* value-carrying afferents (dopaminergic/OFC-entorhinal
+   projections), not to hippocampus *generating* value itself. Routing `V`
+   in via the sensory/grounding side (`x_c`) rather than the
+   output/prediction side keeps the model's implicit claim aligned with
+   that more conservative picture.
+
+**Caveat worth stating explicitly in any write-up**: because action
+selection is identical (uniform-random/scripted) in both conditions,
+"reward-modulated" in this model means *value-tagged*, not *reward-
+seeking* - there is no behavioural channel for value at all, only a
+representational one. A reader should not assume this model's agent
+navigates toward reward differently across conditions; it never does.
+
+## Update 2026-11-04: `has_value` decoding run on the decoy-tiled campaign's
+real random-walk training trajectories (`check_has_value_all_8_cells_decoytile.py`)
+
+Same methodology as `check_has_value_all_8_cells.py` (the original
+campaign's random-walk `has_value` table referenced above), pointed at the
+decoy-tiled campaign's own `allenvs_place_cells.csv` files (Thesis2,
+already downloaded locally - no re-probe needed). Per-condition predicted
+`has_value=1` rate (held-out test):
+
+| Condition | Rate |
+|---|---|
+| baseline | 0.913 |
+| rm | 0.935 |
+| baseline_lc | 0.781 |
+| rm_lc | 0.935 |
+| baseline_noshuffle | 0.600 |
+| rm_noshuffle | 0.948 |
+| baseline_lc_noshuffle | 0.544 |
+| rm_lc_noshuffle | 0.968 |
+
+Classifier-level: accuracy 0.68-0.77, balanced accuracy 0.77-0.84, AUC
+0.86-0.93, permutation p=0.0033 in all 4 pairs (same floor as every other
+has_value test in this project).
+
+**This flips the direction of the original campaign's random-walk
+finding.** In the original (non-decoytile) random-walk table, `rm` beat
+`baseline` by 38-79pp in every pair (e.g. `rotation ON, no LC`:
+rm_real=0.773 vs bl_real=0.394). Here, with decoy-tiled fillers, `baseline`
+is already high (0.60-0.91) and `rm` only edges it out by small margins in
+the rotation-ON pairs (+0.02pp, +0.15pp) - the gap most of the finding
+relied on has largely closed, except in the noshuffle pairs where it's
+still substantial (+0.35, +0.42).
+
+**Checked, not just suspected: decoys are never in this classifier's
+training population, in either version.** `build_population()` only ever
+uses rows where `is_landmark==1` (value landmarks) or
+`is_control_landmark==1` (a dedicated, never-duplicated 10-object category
+placed by the same reward-biased sampling as value landmarks but outside
+the TD-tracked id range - confirmed from
+`discritized_objects.py:generate_objects`'s docstring, not just the column
+name). Filler/remainder rows - exactly where the decoy id lives - are
+excluded before training, identically in the decoytile and original runs.
+So the gap closing isn't a training-population confound (decoys were
+never fed in as negatives). The more likely mechanism: decoy-tiling
+changes what the network experiences at every *other* state (one repeated
+decoy identity instead of varied random fillers), which apparently raises
+how separable landmark/control representations become in general -
+consistent with Table 2, where decoy-tiling raised categorization accuracy
+broadly, for baseline as much as for rm, not a value-specific effect.
+Worth treating this table as in tension with, not a replacement for, the
+original random-walk result.
+
+## Update 2026-11-04: train-on-random-walk, test-on-loop transfer check
+(`check_randomwalk_to_loop_transfer_decoytile.py`) - rules out a
+loop-position-specific artifact in the loop value-decoding result
+
+Raised concern: the loop probe's value-decoding classifier (behind
+`value_decoding_pre_post.csv`) is trained AND tested on the same loop
+protocol - could it be keying off something specific to the loop's fixed
+layout/visitation rather than a genuinely transferable value signal? (An
+earlier check already ruled out "control landmarks are simply unvisited" -
+zero unvisited rows, comparable activity magnitude to real landmarks, see
+above.) This is a stronger version of that check: fit the has_value
+classifier ONLY on each pair's real random-walk trajectories
+(`allenvs_place_cells.csv`, many different room layouts, no held-out split
+needed since the loop data is a dataset the classifier has never seen at
+all), freeze it, then apply it to the loop probe's own snapshot population
+(`place_fields/*.csv`) it was never trained or tested on.
+
+Predicted "valuable" rate, decoytile campaign, transferred classifier:
+
+| Pair | Half | rm_real | rm_control | bl_real | bl_control |
+|---|---|---|---|---|---|
+| rotation ON, no LC | pre | 0.999 | 0.000 | 0.932 | 0.000 |
+| rotation ON, no LC | post | 1.000 | 0.000 | 0.950 | 0.000 |
+| rotation ON, LC | pre | 0.950 | 0.000 | 0.822 | 0.000 |
+| rotation ON, LC | post | 0.959 | 0.000 | 0.831 | 0.000 |
+| rotation OFF, no LC | pre | 0.949 | 0.000 | 0.307 | 0.000 |
+| rotation OFF, no LC | post | 0.932 | 0.001 | 0.343 | 0.000 |
+| rotation OFF, LC | pre | 0.930 | 0.006 | 0.283 | 0.000 |
+| rotation OFF, LC | post | 0.929 | 0.004 | 0.316 | 0.000 |
+
+**Controls collapse to ~0.00-0.006 in every pair/half** - even cleaner
+than their ~16% false-positive rate on their own home (random-walk) data -
+despite this classifier never having seen the loop's layout, visitation
+pattern, or position structure at all. If the loop's own self-trained
+result were exploiting something loop-specific, this is exactly where it
+would leak through, and it doesn't. `rm_real` stays high (0.93-1.00) and
+beats `bl_real` in every single pair/half, so the core rm-vs-baseline
+finding survives true cross-protocol transfer, not just train/test on the
+same loop structure.
+
+**Gap size shifts informatively by condition.** Rotation-ON pairs: the gap
+shrinks a lot under transfer (bl_real jumps to 0.82-0.95, vs 0.36-0.49 when
+self-trained on the loop alone, see Table 4 above) - a classifier with
+broader random-walk experience rates baseline's real landmarks as fairly
+"valuable-looking" too, more than the loop's own self-trained classifier
+picked up on. Rotation-OFF (noshuffle) pairs: the gap stays large and
+comparable to the loop's self-trained numbers (bl_real 0.28-0.34 vs
+control ~0.00). Read together with the earlier closing-gap finding on the
+random-walk's OWN home classifier for the ON pairs (Table 6: baseline's
+home rate jumped from 0.04-0.39 in the original campaign to 0.54-0.91 here
+in random walk) - the ON-pair "baseline real landmarks look valuable"
+effect appears to be a property of the random-walk-trained classifier
+itself (and decoy-tiling), not something introduced by the loop transfer.
