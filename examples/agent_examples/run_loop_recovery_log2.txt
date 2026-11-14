@@ -1,0 +1,165 @@
+[1/40] skip (exists): single_tile_baseline_seed42
+[2/40] skip (exists): single_tile_baseline_seed7
+[3/40] skip (exists): single_tile_baseline_seed1
+[4/40] skip (exists): single_tile_baseline_seed2
+[5/40] skip (exists): single_tile_baseline_seed3
+[6/40] skip (exists): single_tile_rm_seed42
+[7/40] skip (exists): single_tile_rm_seed7
+[8/40] skip (exists): single_tile_rm_seed1
+[9/40] skip (exists): single_tile_rm_seed2
+[10/40] skip (exists): single_tile_rm_seed3
+[11/40] skip (exists): single_tile_baseline_lc_seed42
+[12/40] skip (exists): single_tile_baseline_lc_seed7
+[13/40] running single_tile_baseline_lc_seed1 ...
+TEM using device: cuda
+[single_tile_baseline_lc_seed1] loop=14 states, 9 approach/landmark states, shift at episode 10
+[single_tile_baseline_lc_seed1]   >>> SHIFT at episode 10: approach landmarks + reward move back 1 loop-state <<<
+[single_tile_baseline_lc_seed1] saved episodes + confusion matrices to C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\loop_recovery_results
+[14/40] running single_tile_baseline_lc_seed2 ...
+TEM using device: cuda
+[single_tile_baseline_lc_seed2] loop=14 states, 9 approach/landmark states, shift at episode 10
+[single_tile_baseline_lc_seed2]   >>> SHIFT at episode 10: approach landmarks + reward move back 1 loop-state <<<
+[single_tile_baseline_lc_seed2] saved episodes + confusion matrices to C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\loop_recovery_results
+[15/40] running single_tile_baseline_lc_seed3 ...
+TEM using device: cuda
+[single_tile_baseline_lc_seed3] loop=14 states, 9 approach/landmark states, shift at episode 10
+[single_tile_baseline_lc_seed3]   >>> SHIFT at episode 10: approach landmarks + reward move back 1 loop-state <<<
+[single_tile_baseline_lc_seed3] saved episodes + confusion matrices to C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\loop_recovery_results
+[16/40] running single_tile_rm_lc_seed42 ...
+TEM using device: cuda
+[single_tile_rm_lc_seed42] loop=14 states, 9 approach/landmark states, shift at episode 10
+[single_tile_rm_lc_seed42]   >>> SHIFT at episode 10: approach landmarks + reward move back 1 loop-state <<<
+[single_tile_rm_lc_seed42] saved episodes + confusion matrices to C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\loop_recovery_results
+[17/40] running single_tile_rm_lc_seed7 ...
+TEM using device: cuda
+[single_tile_rm_lc_seed7] loop=14 states, 9 approach/landmark states, shift at episode 10
+[single_tile_rm_lc_seed7]   >>> SHIFT at episode 10: approach landmarks + reward move back 1 loop-state <<<
+[single_tile_rm_lc_seed7] saved episodes + confusion matrices to C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\loop_recovery_results
+[18/40] running single_tile_rm_lc_seed1 ...
+TEM using device: cuda
+[single_tile_rm_lc_seed1] loop=14 states, 9 approach/landmark states, shift at episode 10
+[single_tile_rm_lc_seed1]   >>> SHIFT at episode 10: approach landmarks + reward move back 1 loop-state <<<
+[single_tile_rm_lc_seed1] saved episodes + confusion matrices to C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\loop_recovery_results
+[19/40] running single_tile_rm_lc_seed2 ...
+TEM using device: cuda
+[single_tile_rm_lc_seed2] loop=14 states, 9 approach/landmark states, shift at episode 10
+[single_tile_rm_lc_seed2]   >>> SHIFT at episode 10: approach landmarks + reward move back 1 loop-state <<<
+[single_tile_rm_lc_seed2] saved episodes + confusion matrices to C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\loop_recovery_results
+[20/40] running single_tile_rm_lc_seed3 ...
+TEM using device: cuda
+[single_tile_rm_lc_seed3] loop=14 states, 9 approach/landmark states, shift at episode 10
+[single_tile_rm_lc_seed3]   >>> SHIFT at episode 10: approach landmarks + reward move back 1 loop-state <<<
+[single_tile_rm_lc_seed3] saved episodes + confusion matrices to C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\loop_recovery_results
+[21/40] running mixed_tile_baseline_seed42 ...
+TEM using device: cuda
+[mixed_tile_baseline_seed42] loop=14 states, 9 approach/landmark states, shift at episode 10
+[mixed_tile_baseline_seed42]   >>> SHIFT at episode 10: approach landmarks + reward move back 1 loop-state <<<
+[mixed_tile_baseline_seed42] saved episodes + confusion matrices to C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\loop_recovery_results
+[22/40] running mixed_tile_baseline_seed7 ...
+TEM using device: cuda
+[mixed_tile_baseline_seed7] loop=14 states, 9 approach/landmark states, shift at episode 10
+[mixed_tile_baseline_seed7]   >>> SHIFT at episode 10: approach landmarks + reward move back 1 loop-state <<<
+[mixed_tile_baseline_seed7] saved episodes + confusion matrices to C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\loop_recovery_results
+[23/40] running mixed_tile_baseline_seed1 ...
+TEM using device: cuda
+[mixed_tile_baseline_seed1] loop=14 states, 9 approach/landmark states, shift at episode 10
+[mixed_tile_baseline_seed1]   >>> SHIFT at episode 10: approach landmarks + reward move back 1 loop-state <<<
+[mixed_tile_baseline_seed1] saved episodes + confusion matrices to C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\loop_recovery_results
+[24/40] running mixed_tile_baseline_seed2 ...
+TEM using device: cuda
+[mixed_tile_baseline_seed2] loop=14 states, 9 approach/landmark states, shift at episode 10
+[mixed_tile_baseline_seed2]   >>> SHIFT at episode 10: approach landmarks + reward move back 1 loop-state <<<
+[mixed_tile_baseline_seed2] saved episodes + confusion matrices to C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\loop_recovery_results
+[25/40] running mixed_tile_baseline_seed3 ...
+TEM using device: cuda
+[mixed_tile_baseline_seed3] loop=14 states, 9 approach/landmark states, shift at episode 10
+[mixed_tile_baseline_seed3]   >>> SHIFT at episode 10: approach landmarks + reward move back 1 loop-state <<<
+[mixed_tile_baseline_seed3] saved episodes + confusion matrices to C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\loop_recovery_results
+[26/40] running mixed_tile_rm_seed42 ...
+TEM using device: cuda
+[mixed_tile_rm_seed42] loop=14 states, 9 approach/landmark states, shift at episode 10
+[mixed_tile_rm_seed42]   >>> SHIFT at episode 10: approach landmarks + reward move back 1 loop-state <<<
+[mixed_tile_rm_seed42] saved episodes + confusion matrices to C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\loop_recovery_results
+[27/40] running mixed_tile_rm_seed7 ...
+TEM using device: cuda
+[mixed_tile_rm_seed7] loop=14 states, 9 approach/landmark states, shift at episode 10
+[mixed_tile_rm_seed7]   >>> SHIFT at episode 10: approach landmarks + reward move back 1 loop-state <<<
+[mixed_tile_rm_seed7] saved episodes + confusion matrices to C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\loop_recovery_results
+[28/40] running mixed_tile_rm_seed1 ...
+TEM using device: cuda
+[mixed_tile_rm_seed1] loop=14 states, 9 approach/landmark states, shift at episode 10
+[mixed_tile_rm_seed1]   >>> SHIFT at episode 10: approach landmarks + reward move back 1 loop-state <<<
+[mixed_tile_rm_seed1] saved episodes + confusion matrices to C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\loop_recovery_results
+[29/40] running mixed_tile_rm_seed2 ...
+TEM using device: cuda
+[mixed_tile_rm_seed2] loop=14 states, 9 approach/landmark states, shift at episode 10
+[mixed_tile_rm_seed2]   >>> SHIFT at episode 10: approach landmarks + reward move back 1 loop-state <<<
+[mixed_tile_rm_seed2] saved episodes + confusion matrices to C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\loop_recovery_results
+[30/40] running mixed_tile_rm_seed3 ...
+TEM using device: cuda
+[mixed_tile_rm_seed3] loop=14 states, 9 approach/landmark states, shift at episode 10
+[mixed_tile_rm_seed3]   >>> SHIFT at episode 10: approach landmarks + reward move back 1 loop-state <<<
+[mixed_tile_rm_seed3] saved episodes + confusion matrices to C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\loop_recovery_results
+[31/40] running mixed_tile_baseline_lc_seed42 ...
+TEM using device: cuda
+[mixed_tile_baseline_lc_seed42] loop=14 states, 9 approach/landmark states, shift at episode 10
+[mixed_tile_baseline_lc_seed42]   >>> SHIFT at episode 10: approach landmarks + reward move back 1 loop-state <<<
+[mixed_tile_baseline_lc_seed42] saved episodes + confusion matrices to C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\loop_recovery_results
+[32/40] running mixed_tile_baseline_lc_seed7 ...
+TEM using device: cuda
+[mixed_tile_baseline_lc_seed7] loop=14 states, 9 approach/landmark states, shift at episode 10
+[mixed_tile_baseline_lc_seed7]   >>> SHIFT at episode 10: approach landmarks + reward move back 1 loop-state <<<
+[mixed_tile_baseline_lc_seed7] saved episodes + confusion matrices to C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\loop_recovery_results
+[33/40] running mixed_tile_baseline_lc_seed1 ...
+TEM using device: cuda
+[mixed_tile_baseline_lc_seed1] loop=14 states, 9 approach/landmark states, shift at episode 10
+[mixed_tile_baseline_lc_seed1]   >>> SHIFT at episode 10: approach landmarks + reward move back 1 loop-state <<<
+[mixed_tile_baseline_lc_seed1] saved episodes + confusion matrices to C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\loop_recovery_results
+[34/40] running mixed_tile_baseline_lc_seed2 ...
+TEM using device: cuda
+[mixed_tile_baseline_lc_seed2] loop=14 states, 9 approach/landmark states, shift at episode 10
+[mixed_tile_baseline_lc_seed2]   >>> SHIFT at episode 10: approach landmarks + reward move back 1 loop-state <<<
+[mixed_tile_baseline_lc_seed2] saved episodes + confusion matrices to C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\loop_recovery_results
+[35/40] running mixed_tile_baseline_lc_seed3 ...
+TEM using device: cuda
+[mixed_tile_baseline_lc_seed3] loop=14 states, 9 approach/landmark states, shift at episode 10
+[mixed_tile_baseline_lc_seed3]   >>> SHIFT at episode 10: approach landmarks + reward move back 1 loop-state <<<
+[mixed_tile_baseline_lc_seed3] saved episodes + confusion matrices to C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\loop_recovery_results
+[36/40] running mixed_tile_rm_lc_seed42 ...
+TEM using device: cuda
+[mixed_tile_rm_lc_seed42] loop=14 states, 9 approach/landmark states, shift at episode 10
+[mixed_tile_rm_lc_seed42]   >>> SHIFT at episode 10: approach landmarks + reward move back 1 loop-state <<<
+[mixed_tile_rm_lc_seed42] saved episodes + confusion matrices to C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\loop_recovery_results
+[37/40] running mixed_tile_rm_lc_seed7 ...
+TEM using device: cuda
+[mixed_tile_rm_lc_seed7] loop=14 states, 9 approach/landmark states, shift at episode 10
+[mixed_tile_rm_lc_seed7]   >>> SHIFT at episode 10: approach landmarks + reward move back 1 loop-state <<<
+[mixed_tile_rm_lc_seed7] saved episodes + confusion matrices to C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\loop_recovery_results
+[38/40] running mixed_tile_rm_lc_seed1 ...
+TEM using device: cuda
+[mixed_tile_rm_lc_seed1] loop=14 states, 9 approach/landmark states, shift at episode 10
+[mixed_tile_rm_lc_seed1]   >>> SHIFT at episode 10: approach landmarks + reward move back 1 loop-state <<<
+[mixed_tile_rm_lc_seed1] saved episodes + confusion matrices to C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\loop_recovery_results
+[39/40] running mixed_tile_rm_lc_seed2 ...
+TEM using device: cuda
+[mixed_tile_rm_lc_seed2] loop=14 states, 9 approach/landmark states, shift at episode 10
+[mixed_tile_rm_lc_seed2]   >>> SHIFT at episode 10: approach landmarks + reward move back 1 loop-state <<<
+[mixed_tile_rm_lc_seed2] saved episodes + confusion matrices to C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\loop_recovery_results
+[40/40] running mixed_tile_rm_lc_seed3 ...
+TEM using device: cuda
+[mixed_tile_rm_lc_seed3] loop=14 states, 9 approach/landmark states, shift at episode 10
+[mixed_tile_rm_lc_seed3]   >>> SHIFT at episode 10: approach landmarks + reward move back 1 loop-state <<<
+[mixed_tile_rm_lc_seed3] saved episodes + confusion matrices to C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\loop_recovery_results
+
+All runs complete. Building summary...
+Saved C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\loop_recovery_results\summary_pre5_post5.csv
+                         pre_acc_landmark  post_acc_landmark
+tile_type   condition                                       
+mixed_tile  baseline                0.850              0.777
+            baseline_lc             0.983              0.889
+            rm                      0.926              0.866
+            rm_lc                   1.000              0.963
+single_tile baseline                0.855              0.830
+            baseline_lc             0.657              0.656
+            rm                      0.636              0.693
+            rm_lc                   0.737              0.708

@@ -1,0 +1,213 @@
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+[within  single_tile rotation ON, no LC   seed=42] auc=0.961 bl_real=0.312 rm_real=1.000
+[transfer single_tile rotation ON, no LC   seed=42 pre] auc=0.978 bl_real=0.026 rm_real=0.855
+[transfer single_tile rotation ON, no LC   seed=42 post] auc=0.972 bl_real=0.037 rm_real=0.856
+[within  single_tile rotation ON, no LC   seed=7] auc=0.992 bl_real=0.000 rm_real=0.906
+[transfer single_tile rotation ON, no LC   seed=7 pre] auc=0.998 bl_real=0.059 rm_real=0.993
+[transfer single_tile rotation ON, no LC   seed=7 post] auc=0.999 bl_real=0.062 rm_real=0.994
+[within  single_tile rotation ON, no LC   seed=1] auc=0.969 bl_real=0.000 rm_real=0.719
+[transfer single_tile rotation ON, no LC   seed=1 pre] auc=0.998 bl_real=0.263 rm_real=1.000
+[transfer single_tile rotation ON, no LC   seed=1 post] auc=0.991 bl_real=0.194 rm_real=1.000
+[within  single_tile rotation ON, no LC   seed=2] auc=0.999 bl_real=0.000 rm_real=0.938
+[transfer single_tile rotation ON, no LC   seed=2 pre] auc=0.913 bl_real=0.224 rm_real=0.888
+[transfer single_tile rotation ON, no LC   seed=2 post] auc=0.961 bl_real=0.163 rm_real=0.944
+[within  single_tile rotation ON, no LC   seed=3] auc=0.988 bl_real=0.000 rm_real=0.812
+[transfer single_tile rotation ON, no LC   seed=3 pre] auc=0.999 bl_real=0.013 rm_real=1.000
+[transfer single_tile rotation ON, no LC   seed=3 post] auc=0.996 bl_real=0.044 rm_real=1.000
+[within  single_tile rotation ON, LC      seed=42] auc=0.961 bl_real=0.312 rm_real=1.000
+[transfer single_tile rotation ON, LC      seed=42 pre] auc=0.931 bl_real=0.237 rm_real=0.908
+[transfer single_tile rotation ON, LC      seed=42 post] auc=0.918 bl_real=0.388 rm_real=0.919
+[within  single_tile rotation ON, LC      seed=7] auc=0.998 bl_real=0.000 rm_real=0.938
+[transfer single_tile rotation ON, LC      seed=7 pre] auc=0.929 bl_real=0.737 rm_real=1.000
+[transfer single_tile rotation ON, LC      seed=7 post] auc=0.915 bl_real=0.812 rm_real=1.000
+[within  single_tile rotation ON, LC      seed=1] auc=0.969 bl_real=0.000 rm_real=0.719
+[transfer single_tile rotation ON, LC      seed=1 pre] auc=1.000 bl_real=0.000 rm_real=1.000
+[transfer single_tile rotation ON, LC      seed=1 post] auc=1.000 bl_real=0.000 rm_real=1.000
+[within  single_tile rotation ON, LC      seed=2] auc=0.999 bl_real=0.000 rm_real=0.938
+[transfer single_tile rotation ON, LC      seed=2 pre] auc=0.688 bl_real=0.408 rm_real=0.862
+[transfer single_tile rotation ON, LC      seed=2 post] auc=0.660 bl_real=0.381 rm_real=0.762
+[within  single_tile rotation ON, LC      seed=3] auc=0.988 bl_real=0.000 rm_real=0.844
+[transfer single_tile rotation ON, LC      seed=3 pre] auc=1.000 bl_real=0.000 rm_real=1.000
+[transfer single_tile rotation ON, LC      seed=3 post] auc=1.000 bl_real=0.000 rm_real=1.000
+[within  single_tile rotation OFF, no LC  seed=42] auc=0.983 bl_real=0.000 rm_real=0.781
+[transfer single_tile rotation OFF, no LC  seed=42 pre] auc=1.000 bl_real=0.000 rm_real=1.000
+[transfer single_tile rotation OFF, no LC  seed=42 post] auc=1.000 bl_real=0.000 rm_real=1.000
+[within  single_tile rotation OFF, no LC  seed=7] auc=0.990 bl_real=0.000 rm_real=0.812
+[transfer single_tile rotation OFF, no LC  seed=7 pre] auc=0.878 bl_real=0.243 rm_real=0.895
+[transfer single_tile rotation OFF, no LC  seed=7 post] auc=0.780 bl_real=0.263 rm_real=0.750
+[within  single_tile rotation OFF, no LC  seed=1] auc=0.980 bl_real=0.031 rm_real=0.812
+[transfer single_tile rotation OFF, no LC  seed=1 pre] auc=0.951 bl_real=0.243 rm_real=0.961
+[transfer single_tile rotation OFF, no LC  seed=1 post] auc=0.931 bl_real=0.250 rm_real=0.944
+[within  single_tile rotation OFF, no LC  seed=2] auc=0.994 bl_real=0.125 rm_real=1.000
+[transfer single_tile rotation OFF, no LC  seed=2 pre] auc=1.000 bl_real=0.000 rm_real=0.980
+[transfer single_tile rotation OFF, no LC  seed=2 post] auc=0.997 bl_real=0.031 rm_real=0.994
+[within  single_tile rotation OFF, no LC  seed=3] auc=0.990 bl_real=0.219 rm_real=1.000
+[transfer single_tile rotation OFF, no LC  seed=3 pre] auc=0.875 bl_real=0.000 rm_real=0.408
+[transfer single_tile rotation OFF, no LC  seed=3 post] auc=0.859 bl_real=0.000 rm_real=0.287
+[within  mixed_tile  rotation ON, no LC   seed=42] auc=0.903 bl_real=0.344 rm_real=1.000
+[transfer mixed_tile  rotation ON, no LC   seed=42 pre] auc=0.990 bl_real=0.059 rm_real=1.000
+[transfer mixed_tile  rotation ON, no LC   seed=42 post] auc=0.954 bl_real=0.119 rm_real=1.000
+[within  mixed_tile  rotation ON, no LC   seed=7] auc=0.548 bl_real=0.406 rm_real=0.469
+[transfer mixed_tile  rotation ON, no LC   seed=7 pre] auc=0.743 bl_real=0.434 rm_real=0.730
+[transfer mixed_tile  rotation ON, no LC   seed=7 post] auc=0.678 bl_real=0.544 rm_real=0.694
+[within  mixed_tile  rotation ON, no LC   seed=1] auc=0.903 bl_real=0.000 rm_real=0.688
+[transfer mixed_tile  rotation ON, no LC   seed=1 pre] auc=0.988 bl_real=0.053 rm_real=0.980
+[transfer mixed_tile  rotation ON, no LC   seed=1 post] auc=0.971 bl_real=0.044 rm_real=0.944
+[within  mixed_tile  rotation ON, no LC   seed=2] auc=0.675 bl_real=0.281 rm_real=0.625
+[transfer mixed_tile  rotation ON, no LC   seed=2 pre] auc=0.819 bl_real=0.243 rm_real=0.658
+[transfer mixed_tile  rotation ON, no LC   seed=2 post] auc=0.785 bl_real=0.237 rm_real=0.644
+[within  mixed_tile  rotation ON, no LC   seed=3] auc=0.761 bl_real=0.281 rm_real=0.562
+[transfer mixed_tile  rotation ON, no LC   seed=3 pre] auc=0.838 bl_real=0.039 rm_real=0.586
+[transfer mixed_tile  rotation ON, no LC   seed=3 post] auc=0.880 bl_real=0.087 rm_real=0.719
+[within  mixed_tile  rotation ON, LC      seed=42] auc=0.665 bl_real=0.438 rm_real=0.656
+[transfer mixed_tile  rotation ON, LC      seed=42 pre] auc=0.788 bl_real=0.303 rm_real=0.724
+[transfer mixed_tile  rotation ON, LC      seed=42 post] auc=0.779 bl_real=0.300 rm_real=0.706
+[within  mixed_tile  rotation ON, LC      seed=7] auc=0.614 bl_real=0.375 rm_real=0.469
+[transfer mixed_tile  rotation ON, LC      seed=7 pre] auc=0.845 bl_real=0.217 rm_real=0.770
+[transfer mixed_tile  rotation ON, LC      seed=7 post] auc=0.801 bl_real=0.319 rm_real=0.744
+[within  mixed_tile  rotation ON, LC      seed=1] auc=0.679 bl_real=0.188 rm_real=0.500
+[transfer mixed_tile  rotation ON, LC      seed=1 pre] auc=0.880 bl_real=0.250 rm_real=0.776
+[transfer mixed_tile  rotation ON, LC      seed=1 post] auc=0.805 bl_real=0.263 rm_real=0.694
+[within  mixed_tile  rotation ON, LC      seed=2] auc=0.562 bl_real=0.375 rm_real=0.469
+[transfer mixed_tile  rotation ON, LC      seed=2 pre] auc=0.798 bl_real=0.132 rm_real=0.717
+[transfer mixed_tile  rotation ON, LC      seed=2 post] auc=0.791 bl_real=0.125 rm_real=0.681
+[within  mixed_tile  rotation ON, LC      seed=3] auc=0.979 bl_real=0.156 rm_real=0.938
+[transfer mixed_tile  rotation ON, LC      seed=3 pre] auc=1.000 bl_real=0.000 rm_real=1.000
+[transfer mixed_tile  rotation ON, LC      seed=3 post] auc=0.999 bl_real=0.006 rm_real=0.963
+[within  mixed_tile  rotation OFF, no LC  seed=42] auc=0.854 bl_real=0.375 rm_real=0.969
+[transfer mixed_tile  rotation OFF, no LC  seed=42 pre] auc=0.977 bl_real=0.072 rm_real=1.000
+[transfer mixed_tile  rotation OFF, no LC  seed=42 post] auc=0.962 bl_real=0.119 rm_real=1.000
+[within  mixed_tile  rotation OFF, no LC  seed=7] auc=0.937 bl_real=0.250 rm_real=1.000
+[transfer mixed_tile  rotation OFF, no LC  seed=7 pre] auc=0.912 bl_real=0.316 rm_real=1.000
+[transfer mixed_tile  rotation OFF, no LC  seed=7 post] auc=0.958 bl_real=0.125 rm_real=1.000
+[within  mixed_tile  rotation OFF, no LC  seed=1] auc=0.697 bl_real=0.250 rm_real=0.531
+[transfer mixed_tile  rotation OFF, no LC  seed=1 pre] auc=0.738 bl_real=0.401 rm_real=0.678
+[transfer mixed_tile  rotation OFF, no LC  seed=1 post] auc=0.703 bl_real=0.406 rm_real=0.675
+[within  mixed_tile  rotation OFF, no LC  seed=2] auc=0.983 bl_real=0.094 rm_real=0.938
+[transfer mixed_tile  rotation OFF, no LC  seed=2 pre] auc=0.294 bl_real=0.803 rm_real=0.980
+[transfer mixed_tile  rotation OFF, no LC  seed=2 post] auc=0.344 bl_real=0.781 rm_real=0.981
+[within  mixed_tile  rotation OFF, no LC  seed=3] auc=0.967 bl_real=0.312 rm_real=0.969
+[transfer mixed_tile  rotation OFF, no LC  seed=3 pre] auc=0.984 bl_real=0.079 rm_real=1.000C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\check_value_perseed_5conditions.py:109: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["loop_label"] = label
+
+[transfer mixed_tile  rotation OFF, no LC  seed=3 post] auc=0.995 bl_real=0.050 rm_real=1.000
+
+Saved C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\results_value_within_auc_perseed_5cond.csv
+Saved C:\Users\hansl\Desktop\Projects\Masters_research\NeuralPlayground\examples\agent_examples\results_value_transfer_auc_perseed_5cond.csv
