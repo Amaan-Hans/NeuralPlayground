@@ -131,6 +131,15 @@ CONTROL_SHUFFLE_INTERVAL = int(_CONTROL_SHUFFLE_ENV) if _CONTROL_SHUFFLE_ENV els
 LC_GATING           = os.environ.get("TEM_LC_GATING", "0") == "1"
 _LC_BETA_ENV        = os.environ.get("TEM_LC_BETA")
 _LC_TAU_ENV         = os.environ.get("TEM_LC_EPS0_TAU")
+# TEM-R-P: where the live TD value signal lands. "x" (default) = current
+# TEM-R behaviour (trailing dimension of compressed sensory code x_c). "p" =
+# a dedicated size-1 hippocampal module instead, bound into the Hebbian
+# memory like any other place cell, bypassing x_prev2x's temporal filter
+# entirely - see Useful_info/experiment_changes.md "Plan 2026-12-07: value
+# as a dedicated hippocampal (p) neuron". No-op when USE_REWARD is False.
+VALUE_TARGET        = os.environ.get("TEM_VALUE_TARGET", "x")
+if VALUE_TARGET not in ("x", "p"):
+    raise ValueError(f"TEM_VALUE_TARGET must be 'x' or 'p', got {VALUE_TARGET!r}")
 # Override params["walk_it_min"]/["walk_it_max"] (in n_rollout-step chunks,
 # i.e. raw steps / n_rollout) - e.g. to set the paper's literal ~2000-5000
 # raw-step dwell with n_rollout=20: TEM_WALK_IT_MIN=100 TEM_WALK_IT_MAX=250.
@@ -183,6 +192,8 @@ REWARD_LOCATION = [_reward_coord, _reward_coord]
 _SAVE_ROOT = os.environ.get("TEM_SAVE_ROOT")
 
 _condition = "reward_modulated" if USE_REWARD else "baseline"
+if VALUE_TARGET == "p":
+    _condition += "_p"
 if LC_GATING:
     _condition += "_lc"
 simulation_id = f"TEM_{_condition}_sim"
@@ -201,7 +212,7 @@ if EVAL_INTERVAL_OVERRIDE is not None:
 else:
     _eval_interval = 2 if TEST_MODE else 1000
 
-params = parameters.parameters()
+params = parameters.parameters(separate_ovc=(VALUE_TARGET == "p"))
 # The eta/lambda/lr-decay/loss-weight annealing schedule below was tuned for
 # params["train_it"]=20000 backprop iterations. This run only does
 # _n_episode (one iteration per episode) - rescale so eta (Hebbian memory
@@ -315,7 +326,7 @@ if __name__ == "__main__":
         f"reward_object_id={REWARD_OBJECT_ID} "
         f"control_shuffle_interval={CONTROL_SHUFFLE_INTERVAL} "
         f"lc_gating={LC_GATING} lc_beta={params['lc_beta']} lc_eps0_tau={params['lc_eps0_tau']} "
-        f"load_checkpoint={LOAD_CHECKPOINT}"
+        f"value_target={VALUE_TARGET} load_checkpoint={LOAD_CHECKPOINT}"
     )
     sim.run_sim(save_path)
     print("Sim finished.")

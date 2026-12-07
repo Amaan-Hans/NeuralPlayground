@@ -221,13 +221,25 @@ class Model(torch.nn.Module):
             x_prev: previous sensory experience
             g_gen: previous abstract location
             v: optional external scalar value signal, shape (batch_size,) or
-            (batch_size, 1). TEM-R only - when not None, overwrites the
-            trailing dimension of the compressed sensory code x_c (a
-            dedicated value channel that the two-hot identity table never
-            populates - see two_hot_table generation in
-            whittington_2020_parameters.py). Written immediately after f_c's
-            argmax/lookup, so it flows through temporal filtering and
-            grid-conjunction exactly like any other sensory dimension.
+            (batch_size, 1). Only used when not None (i.e. only for
+            value-modulated conditions). Where it lands depends on
+            self.hyper["value_target"]:
+              - "x" (TEM-R, default): overwrites the trailing dimension of
+                the compressed sensory code x_c (a dedicated value channel
+                that the two-hot identity table never populates - see
+                two_hot_table generation in whittington_2020_parameters.py).
+                Written immediately after f_c's argmax/lookup, so it flows
+                through temporal filtering (x_prev2x) and grid-conjunction
+                exactly like any other sensory dimension.
+              - "p" (TEM-R-P): overwrites the dedicated size-1 module
+                appended to p when separate_ovc=True (see
+                whittington_2020_parameters.py's parameters(separate_ovc,
+                n_ovc) and Useful_info/experiment_changes.md "Plan
+                2026-12-07: value as a dedicated hippocampal (p) neuron").
+                Written after inf_p, so it never touches x_c/x_prev2x at
+                all - it only enters the model as a place-cell-like unit,
+                bound into the Hebbian memory M the same way any other
+                module is.
 
         Returns
         -------
@@ -238,6 +250,7 @@ class Model(torch.nn.Module):
             p: inferred grounded (place cell) locations
 
         """
+        value_target = self.hyper.get("value_target", "x")
         # Compress sensory observation from one-hot to two-hot (or alternatively,
         # whatever an MLP makes of it)
         x_c = self.f_c(x)
@@ -246,7 +259,7 @@ class Model(torch.nn.Module):
         # anything downstream sees it. two_hot_table is built from plain
         # Python ints (dtype Long) - cast to float first, or assigning a
         # continuous v into a Long slice would silently truncate it.
-        if v is not None:
+        if v is not None and value_target == "x":
             x_c = x_c.float().clone()
             x_c[:, -1] = v.view(-1)
         # Temporally filter sensory observation by mixing it with previous experience
@@ -270,6 +283,15 @@ class Model(torch.nn.Module):
         g_ = self.g2g_(g)
         # Infer grounded location from sensory experience and inferred abstract location
         p = self.inf_p(x_, g_)
+        # TEM-R-P: overwrite the dedicated value module (the last one, added
+        # by separate_ovc/n_ovc) with the live value signal, broadcast
+        # across its width. Done here rather than inside inf_p so inf_p
+        # itself stays a pure function of (x_, g_) - clone() because
+        # .expand() returns a zero-stride view that later in-place ops
+        # (e.g. the Hebbian update's clamp_) would otherwise choke on.
+        if v is not None and value_target == "p":
+            p = list(p)
+            p[-1] = v.view(-1, 1).expand(-1, p[-1].shape[1]).clone()
         # Return variables in order that they were created
         return x_f, g, p_x, p
 

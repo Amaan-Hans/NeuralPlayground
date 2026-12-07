@@ -1952,3 +1952,152 @@ intervals) before presenting this as a general mechanism.
 
 Figures: `Thesis2/figures/value_decodability_single_vs_decoy_by_agent.png`,
 `Thesis2/figures/value_decodability_transfer_single_vs_decoy_by_agent.png`.
+
+## Plan 2026-12-07: value as a dedicated hippocampal (p) neuron, not an observation channel (not yet implemented)
+
+**Motivation.** Every value-modulated condition to date (`rm`, `rm_lc`, ...) injects
+the live TD value scalar into the trailing dimension of the compressed sensory
+code `x_c`, inside `Model.inference()` (`whittington_2020_extras/whittington_2020_model.py:243-251`):
+`x_c[:, -1] = v`. That dimension then flows through `x_prev2x()`'s temporal
+filter exactly like any other sensory feature, and it is this specific path that
+the decoy-tiling confound write-up above implicates (the filter blends repeated
+decoy exposure into nearby value representations). Architecturally, "value" has
+never been anything other than an observation feature to this model - this plan
+moves it instead into the hippocampal/place-cell population `p`, as a unit bound
+into the Hebbian associative memory `M` like any other place cell, analogous to
+real hippocampal "reward cells" (Gauthier & Tank 2018), and - because it no
+longer touches `x_c`/`x_prev2x` - a direct causal test of the temporal-filter
+theory above (if that theory is right, this architecture should NOT show the
+baseline/decoy confound, since value never shares a channel with sensory
+identity).
+
+**Two implementation strategies (need a decision before writing code):**
+
+1. **Minimal dedicated unit.** Add exactly one new module to `p`/`M`, size 1,
+   that bypasses the normal `f_p(g_[f] * x_[f])` computation entirely and is
+   just force-written to `v` every step - directly analogous to the existing
+   `x_c[:, -1] = v` trick, just one layer downstream (after `inf_p`,
+   `whittington_2020_extras/whittington_2020_model.py:1022-1052`, instead of
+   after `f_c`). Wired into `M` using the same "connected to all normal
+   modules, both directions" rule the codebase already uses for object-vector
+   modules (`whittington_2020_parameters.py:280-286`). Cheapest to reason
+   about, cleanest "dedicated neuron" framing, but touches `n_f`-dependent
+   shape bookkeeping across `inf_g`/`g2g_`/`x2x_`/the attractor masks - moderate
+   surgical risk, needs a careful local smoke test before any cluster spend.
+
+2. **Reuse the existing (currently unused) object-vector-cell module machinery.**
+   `whittington_2020_parameters.py:137-181` already implements a full
+   mechanism for extra, separately-connected frequency modules
+   (`separate_ovc`/`n_ovc`/`n_f_ovc`), but this project has always run with it
+   disabled (`separate_ovc=False`, `n_ovc=[0,0,0,0,0]`). Turning it on with
+   `n_ovc=[0,0,0,0,1]`, `separate_ovc=True` gives value its own real module -
+   own compressed code, own learned temporal-filter `alpha`, own `p` slice -
+   fed `v` instead of a real sensory vector. This is the more thorough reading
+   of "value as a neuron" (a whole dedicated pathway, never sharing a channel
+   with sensory identity, and *learned* rather than hard-pinned every step),
+   and reuses connectivity-mask code that already exists - but that code path
+   has never actually been exercised in this codebase, so "reuse existing
+   scaffolding" does not mean "low risk," just "different risk" (untested, not
+   untested-and-new).
+
+   **Recommendation:** start with strategy 1 for a fast, interpretable first
+   result (closest match to the causal-ablation/LC-gating precedent already in
+   this project), and only reach for strategy 2 if the hard-pinned unit's
+   result is ambiguous and a learned pathway seems worth the extra engineering
+   risk.
+
+**Experiment matrix (mirrors the current best/reference campaign exactly,
+`ctrlshuffle25_rewardobj_50k`, so the existing baseline is directly reusable as
+the control - no need to retrain it):**
+
+- Seeds: `42, 7, 1, 2, 3` (same 5 seeds as `SEEDS` in
+  `examples/agent_examples/probe_loop_value_decoding_cluster.py:44` and as
+  `submit_experiments.py --seeds`).
+- Object layout: `n_landmarks=10` (value-bearing), `n_control_landmarks=10`,
+  `decoy_object_id=30` (mixed/decoy-tiled filler, `submit_experiments.py`'s
+  own default), `reward_object_id=44` (dedicated reward identity) - all
+  `submit_experiments.py` defaults, unchanged.
+- Environment: random walk (the `experiments/random/` campaign family, NOT the
+  loop/square-sparse finetune environment), `control_shuffle_interval=25`,
+  50k episodes - matching `ctrlshuffle25_rewardobj_50k` exactly.
+- Conditions to actually train: `reward_modulated_p` (value-in-p, no LC) and
+  `reward_modulated_p_lc` (value-in-p + LC gating), both new. `baseline`/
+  `baseline_lc` are architecturally identical regardless of where value would
+  be injected (the value head is never invoked), so the existing
+  `seed_{seed}_ctrlshuffle25_rewardobj_50k/baseline(_lc)` runs on the cluster
+  serve as the control directly - confirm they're still present under
+  `experiments/random/` before relying on this.
+
+**Cluster submission plan.** SSH `ssh -i ~/.ssh/id_ed25519_cluster
+ahanslod@146.141.21.100` (login node `mscluster-login.ms.wits.ac.za`; the
+default `~/.ssh/id_ed25519` key does NOT work here). Repo at
+`/home-mscluster/ahanslod/Masters/NeuralPlayground`, `tem_env` conda env.
+Submit via `examples/agent_examples/submit_experiments.py` (submitit -> Slurm),
+`bigbatch` partition, QoS `mss_bigbatch`, **must** pass `--gres ''` (the
+default `gpu:1` fails outright on this cluster), max 6 concurrent jobs/user, 3
+day walltime cap. New condition names need a small addition to
+`submit_experiments.py`'s `--conditions` choices/`build_env_overrides` (a new
+`TEM_VALUE_TARGET=p` env var read by `whittington_2020_run.py`, threaded into
+`Agent.__init__`/`Model.inference`) - not yet written. Run a `--local --test
+--seeds 42` smoke test first (mandatory per this script's own docstring and
+per this project's history of silent NaN-corruption incidents from
+unvalidated value-channel changes) before spending any real bigbatch
+allocation. Check queue with `squeue -u ahanslod`.
+
+**Decision (2026-12-07): going with strategy 1** (minimal dedicated unit,
+hard-written to `v` every step). Strategy 2 parked as a follow-up lead - see
+`Useful_info/leads.md`.
+
+**Implementation (2026-12-07), as actually built:**
+
+- `whittington_2020_extras/whittington_2020_parameters.py`: `parameters()`
+  now takes optional `separate_ovc`/`n_ovc` args (default `False`/`None`,
+  byte-identical old behaviour). `separate_ovc=True` with no explicit
+  `n_ovc` adds exactly one new size-1 module (`n_ovc=[1]`) via the existing
+  object-vector-cell connectivity mechanism, and sets a new
+  `params["value_target"]` key (`"p"` if `separate_ovc` else `"x"`).
+- `whittington_2020_extras/whittington_2020_model.py`'s `Model.inference()`:
+  reads `self.hyper["value_target"]`. `"x"` (default) = unchanged old
+  behaviour (`x_c[:, -1] = v`). `"p"` = skip the `x_c` write entirely; after
+  `p = self.inf_p(x_, g_)` runs normally, overwrite the new last module with
+  `v` broadcast across its width (`p[-1] = v.view(-1,1).expand(...).clone()`)
+  - this module's `g`/`x` inputs still flow through the normal machinery
+    beforehand (needed for shape/connectivity consistency, see below), but
+    its content is always overwritten before anything reads it.
+- `examples/agent_examples/whittington_2020_run.py`: new `TEM_VALUE_TARGET`
+  env var (`"x"`/`"p"`), threads into `parameters.parameters(separate_ovc=...)`
+  and appends `_p` to the saved condition name (so `reward_modulated` ->
+  `reward_modulated_p`, `reward_modulated_lc` -> `reward_modulated_p_lc`).
+- `examples/agent_examples/submit_experiments.py`: new `--value-target {x,p}`
+  CLI flag threading `TEM_VALUE_TARGET` through to the job env.
+
+**Bug found and fixed during local smoke-testing:** `_tem_eval_allenvs.py`'s
+and `tem_probe_eval_allenvs.py`'s `_col_names`/`col_names` (used to label the
+all-envs place-cell CSV used by nearly every probe/decoding script in this
+project) hard-coded `enumerate(FREQ_NAMES)` (5 names) instead of iterating
+`len(n_p_list)` - with a 6th module this silently assumed shapes wouldn't
+need those columns and crashed with a pandas `ValueError: Shape of passed
+values is (100, 451), indices imply (100, 440)` the first time a real extra
+module existed. Fixed in both files to label any module beyond
+`len(FREQ_NAMES)` as `OVC<i>` instead of dropping it - this was a
+pre-existing latent bug in those two shared eval scripts (anything that
+ever set `separate_ovc=True` would have hit it), not specific to this
+feature, but this is the first time anything has actually exercised that
+path.
+
+**Verified via local smoke test** (`TEM_TEST_MODE=1`, 10 episodes, CPU and
+GPU, both `reward_modulated_p` and `reward_modulated_p_lc`): runs to
+completion with no NaNs/crashes; the 11 new `p_OVC0_*` columns in the
+all-envs CSV are identical to each other every row (confirms the broadcast)
+and track the expected [0, 1] max-normalised value signal (mostly 0,
+occasionally 1 near a high-value landmark) - see
+`examples/agent_examples/_tem_eval_allenvs.py`'s `_build_allenvs_df`.
+
+**Status: code + local smoke test done. Not yet submitted to the cluster.**
+Next: submit the real campaign - `submit_experiments.py --seeds 42 7 1 2 3
+--conditions reward_modulated --value-target p --run-tag
+ctrlshuffle25_rewardobj_valueinP_50k --control-shuffle-interval 25
+--n-episode 50000 --gres ''` (and again with `--lc-gating` for the
+`_p_lc` variant) from the cluster, matching `ctrlshuffle25_rewardobj_50k`'s
+other settings exactly. `baseline`/`baseline_lc` are not resubmitted - reuse
+the existing `seed_{seed}_ctrlshuffle25_rewardobj_50k` runs as the control.

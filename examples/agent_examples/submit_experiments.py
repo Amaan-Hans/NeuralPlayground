@@ -119,6 +119,7 @@ def build_env_overrides(seed: int, condition: str, args: argparse.Namespace) -> 
         "TEM_BATCH_SIZE": str(args.batch_size),
         "TEM_SCALE_WALK_BY_SIZE": "0" if args.no_walk_scale_by_size else "1",
         "TEM_LC_GATING": "1" if args.lc_gating else "0",
+        "TEM_VALUE_TARGET": args.value_target,
     }
     if args.size_cycle is not None:
         overrides["TEM_SIZE_CYCLE"] = args.size_cycle
@@ -241,6 +242,16 @@ def main():
         "--lc-eps0-tau", type=float, default=None,
         help="Override params['lc_eps0_tau'] (EMA smoothing rate for the running eps0 "
              "baseline). None = parameters.py default (0.01).",
+    )
+    parser.add_argument(
+        "--value-target", choices=["x", "p"], default="x",
+        help="Where the live TD value signal gets injected (reward_modulated condition "
+             "only - no-op for baseline). 'x' (default) = current TEM-R behaviour, the "
+             "trailing dimension of the compressed sensory code x_c. 'p' = TEM-R-P: a "
+             "dedicated size-1 hippocampal (p) module instead, bound into the Hebbian "
+             "memory like any other place cell, bypassing x_prev2x's temporal filter "
+             "entirely - see Useful_info/experiment_changes.md 'Plan 2026-12-07: value as "
+             "a dedicated hippocampal (p) neuron'.",
     )
     parser.add_argument(
         "--runs-per-node", type=int, default=1,

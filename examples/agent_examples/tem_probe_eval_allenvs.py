@@ -79,8 +79,14 @@ def _load_model_from_save(save_path):
 
 
 def col_names(n_p_list):
+    # len(n_p_list) can exceed len(FREQ_NAMES) when separate_ovc=True adds
+    # extra modules beyond the normal grid-frequency ones (e.g. TEM-R-P's
+    # dedicated value module) - name those "OVC<i>" rather than silently
+    # dropping them (see Useful_info/experiment_changes.md "Plan
+    # 2026-12-07: value as a dedicated hippocampal (p) neuron").
     names = []
-    for f, freq in enumerate(FREQ_NAMES):
+    for f in range(len(n_p_list)):
+        freq = FREQ_NAMES[f] if f < len(FREQ_NAMES) else f"OVC{f - len(FREQ_NAMES)}"
         for i in range(n_p_list[f]):
             names.append(f"p_{freq}_{i:03d}")
     return names

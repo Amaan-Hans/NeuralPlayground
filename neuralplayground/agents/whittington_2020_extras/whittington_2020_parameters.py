@@ -3,11 +3,30 @@ import torch
 from scipy.special import comb
 
 
-def parameters():
+def parameters(separate_ovc=False, n_ovc=None):
     """Set all parameters for the TEM model.
 
     This is a function so that it can be called from other scripts, e.g.
     to load parameters from a file.
+
+    Parameters
+    ----------
+        separate_ovc: bool
+            If True, adds one or more extra, separately-connected frequency
+            modules (see ``n_ovc`` below) on top of the normal grid modules.
+            Originally meant for object-vector cells (hence the name); this
+            project also reuses the same mechanism for TEM-R-P's dedicated
+            value module (see ``value_target="p"`` in
+            ``whittington_2020_model.py``'s ``Model.inference`` and
+            ``Useful_info/experiment_changes.md``, "Plan 2026-12-07: value
+            as a dedicated hippocampal (p) neuron"). Default False
+            (original behaviour, unchanged).
+        n_ovc: list[int] or None
+            Sizes of the extra modules added when ``separate_ovc`` is True
+            (ignored otherwise). None (default) means: ``[0, 0, 0, 0, 0]``
+            (no-op) when ``separate_ovc`` is False, or ``[1]`` (one new
+            size-1 module - TEM-R-P's dedicated value unit) when
+            ``separate_ovc`` is True.
 
     """
     params = {}
@@ -138,7 +157,7 @@ def parameters():
     # object vector cells.
     #   To disable OVC, set this False, and set n_ovc to [0 for _ in
     # range(len(params['n_g_subsampled']))]
-    params["separate_ovc"] = False
+    params["separate_ovc"] = separate_ovc
     # Standard deviation for initial initial g (which will then be learned)
     params["g_init_std"] = 0.5
     # Standard deviation to initialise hidden to output layer of MLP for inferring new
@@ -164,7 +183,10 @@ def parameters():
     #   [n for _ in range(len(params['n_g_subsampled']))], and separate_ovc set to False
     # c) Additional separate object vector modules, with n, m neurons: [n, m], and
     # separate_ovc set to True
-    params["n_ovc"] = [0 for _ in range(len(params["n_g_subsampled"]))]
+    params["n_ovc"] = (
+        n_ovc if n_ovc is not None
+        else ([1] if separate_ovc else [0 for _ in range(len(params["n_g_subsampled"]))])
+    )
     # Add neurons for object vector cells. Add new modules if object vector cells get
     # separate modules,
     #   or else add neurons to existing modules
@@ -196,6 +218,13 @@ def parameters():
     # argmax/two-hot lookup (never touched by the two-hot identity code
     # itself). Always 0 for baseline and for non-landmark observations.
     params["n_x_c"] = n_x_c_identity + 1
+    # Where Model.inference() writes the live TD value scalar: "x" (default)
+    # = the trailing x_c dimension above (TEM-R). "p" = TEM-R-P's dedicated
+    # size-1 hippocampal module instead (the extra module added when
+    # separate_ovc=True above) - bypasses x_prev2x's temporal filter
+    # entirely. Overridden by whittington_2020_run.py via TEM_VALUE_TARGET;
+    # this default only matters for callers that build params() directly.
+    params["value_target"] = "p" if separate_ovc else "x"
     # Neurons for temporally filtered sensory experience x for each frequency
     params["n_x_f"] = [params["n_x_c"] for _ in range(params["n_f"])]
     # Neurons for hippocampal grounded location p for each frequency
