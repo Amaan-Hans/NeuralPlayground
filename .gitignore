@@ -91,5 +91,7 @@ examples/agent_examples/loop_seed42_run.log
 */reward_modulated/arena
 */agent
 */agent_hyper
+**/agent
+**/agent_hyper
 *.pkl
 *_raw.txt
