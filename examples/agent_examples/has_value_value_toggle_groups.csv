@@ -1,0 +1,17 @@
+test,group,n,predicted_positive_rate
+non-LC value OFF,rm_real,154,0.987012987012987
+non-LC value OFF,rm_control,161,0.0
+non-LC value OFF,bl_real,160,0.19375
+non-LC value OFF,bl_control,165,0.0
+non-LC value ON,rm_real,154,0.9285714285714286
+non-LC value ON,rm_control,161,0.0
+non-LC value ON,bl_real,160,0.15
+non-LC value ON,bl_control,165,0.0
+LC value OFF,rm_real,154,0.987012987012987
+LC value OFF,rm_control,161,0.0
+LC value OFF,bl_real,160,0.05625
+LC value OFF,bl_control,165,0.0
+LC value ON,rm_real,154,0.9935064935064936
+LC value ON,rm_control,161,0.0
+LC value ON,bl_real,160,0.05
+LC value ON,bl_control,165,0.0

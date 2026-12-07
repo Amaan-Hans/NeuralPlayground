@@ -1,0 +1,7 @@
+population,group,n,predicted_positive_rate
+train_home,rm_real,800,0.79
+train_home,rm_control,800,0.0
+train_home,bl_real,800,0.375
+train_home,bl_control,800,0.0
+noshuffle_transfer,bl_real,640,0.575
+noshuffle_transfer,bl_control,640,0.0

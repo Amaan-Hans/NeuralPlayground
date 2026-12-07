@@ -1,0 +1,321 @@
+tile_type,pair,seed,role,category,n_states_cat,total_count,avg_per_state
+single_tile,no rotation,42,baseline,reward,1,0,0.0
+single_tile,no rotation,42,baseline,landmark,10,13,1.3
+single_tile,no rotation,42,baseline,control,10,0,0.0
+single_tile,no rotation,42,baseline,filler,43,73,1.697674418604651
+single_tile,no rotation,42,rm,reward,1,0,0.0
+single_tile,no rotation,42,rm,landmark,10,18,1.8
+single_tile,no rotation,42,rm,control,10,0,0.0
+single_tile,no rotation,42,rm,filler,43,71,1.6511627906976745
+single_tile,no rotation,7,baseline,reward,1,17,17.0
+single_tile,no rotation,7,baseline,landmark,10,124,12.4
+single_tile,no rotation,7,baseline,control,10,63,6.3
+single_tile,no rotation,7,baseline,filler,43,42,0.9767441860465116
+single_tile,no rotation,7,rm,reward,1,25,25.0
+single_tile,no rotation,7,rm,landmark,10,111,11.1
+single_tile,no rotation,7,rm,control,10,102,10.2
+single_tile,no rotation,7,rm,filler,43,64,1.4883720930232558
+single_tile,no rotation,1,baseline,reward,1,16,16.0
+single_tile,no rotation,1,baseline,landmark,10,76,7.6
+single_tile,no rotation,1,baseline,control,10,80,8.0
+single_tile,no rotation,1,baseline,filler,43,61,1.4186046511627908
+single_tile,no rotation,1,rm,reward,1,25,25.0
+single_tile,no rotation,1,rm,landmark,10,89,8.9
+single_tile,no rotation,1,rm,control,10,87,8.7
+single_tile,no rotation,1,rm,filler,43,77,1.7906976744186047
+single_tile,no rotation,2,baseline,reward,1,12,12.0
+single_tile,no rotation,2,baseline,landmark,10,126,12.6
+single_tile,no rotation,2,baseline,control,10,38,3.8
+single_tile,no rotation,2,baseline,filler,43,27,0.627906976744186
+single_tile,no rotation,2,rm,reward,1,18,18.0
+single_tile,no rotation,2,rm,landmark,10,145,14.5
+single_tile,no rotation,2,rm,control,10,71,7.1
+single_tile,no rotation,2,rm,filler,43,45,1.0465116279069768
+single_tile,no rotation,3,baseline,reward,1,20,20.0
+single_tile,no rotation,3,baseline,landmark,10,56,5.6
+single_tile,no rotation,3,baseline,control,10,61,6.1
+single_tile,no rotation,3,baseline,filler,43,52,1.2093023255813953
+single_tile,no rotation,3,rm,reward,1,11,11.0
+single_tile,no rotation,3,rm,landmark,10,75,7.5
+single_tile,no rotation,3,rm,control,10,72,7.2
+single_tile,no rotation,3,rm,filler,43,63,1.4651162790697674
+single_tile,rotation,42,baseline,reward,1,0,0.0
+single_tile,rotation,42,baseline,landmark,10,0,0.0
+single_tile,rotation,42,baseline,control,10,0,0.0
+single_tile,rotation,42,baseline,filler,43,76,1.7674418604651163
+single_tile,rotation,42,rm,reward,1,0,0.0
+single_tile,rotation,42,rm,landmark,10,0,0.0
+single_tile,rotation,42,rm,control,10,0,0.0
+single_tile,rotation,42,rm,filler,43,70,1.627906976744186
+single_tile,rotation,7,baseline,reward,1,17,17.0
+single_tile,rotation,7,baseline,landmark,10,121,12.1
+single_tile,rotation,7,baseline,control,10,76,7.6
+single_tile,rotation,7,baseline,filler,43,47,1.0930232558139534
+single_tile,rotation,7,rm,reward,1,19,19.0
+single_tile,rotation,7,rm,landmark,10,94,9.4
+single_tile,rotation,7,rm,control,10,86,8.6
+single_tile,rotation,7,rm,filler,43,54,1.255813953488372
+single_tile,rotation,1,baseline,reward,1,23,23.0
+single_tile,rotation,1,baseline,landmark,10,69,6.9
+single_tile,rotation,1,baseline,control,10,96,9.6
+single_tile,rotation,1,baseline,filler,43,62,1.441860465116279
+single_tile,rotation,1,rm,reward,1,26,26.0
+single_tile,rotation,1,rm,landmark,10,65,6.5
+single_tile,rotation,1,rm,control,10,92,9.2
+single_tile,rotation,1,rm,filler,43,82,1.9069767441860466
+single_tile,rotation,2,baseline,reward,1,11,11.0
+single_tile,rotation,2,baseline,landmark,10,90,9.0
+single_tile,rotation,2,baseline,control,10,84,8.4
+single_tile,rotation,2,baseline,filler,43,64,1.4883720930232558
+single_tile,rotation,2,rm,reward,1,15,15.0
+single_tile,rotation,2,rm,landmark,10,81,8.1
+single_tile,rotation,2,rm,control,10,89,8.9
+single_tile,rotation,2,rm,filler,43,81,1.8837209302325582
+single_tile,rotation,3,baseline,reward,1,9,9.0
+single_tile,rotation,3,baseline,landmark,10,83,8.3
+single_tile,rotation,3,baseline,control,10,53,5.3
+single_tile,rotation,3,baseline,filler,43,66,1.5348837209302326
+single_tile,rotation,3,rm,reward,1,24,24.0
+single_tile,rotation,3,rm,landmark,10,72,7.2
+single_tile,rotation,3,rm,control,10,63,6.3
+single_tile,rotation,3,rm,filler,43,82,1.9069767441860466
+single_tile,rotation + LC,42,baseline,reward,1,0,0.0
+single_tile,rotation + LC,42,baseline,landmark,10,0,0.0
+single_tile,rotation + LC,42,baseline,control,10,0,0.0
+single_tile,rotation + LC,42,baseline,filler,43,76,1.7674418604651163
+single_tile,rotation + LC,42,rm,reward,1,0,0.0
+single_tile,rotation + LC,42,rm,landmark,10,0,0.0
+single_tile,rotation + LC,42,rm,control,10,0,0.0
+single_tile,rotation + LC,42,rm,filler,43,74,1.7209302325581395
+single_tile,rotation + LC,7,baseline,reward,1,12,12.0
+single_tile,rotation + LC,7,baseline,landmark,10,101,10.1
+single_tile,rotation + LC,7,baseline,control,10,64,6.4
+single_tile,rotation + LC,7,baseline,filler,43,60,1.3953488372093024
+single_tile,rotation + LC,7,rm,reward,1,29,29.0
+single_tile,rotation + LC,7,rm,landmark,10,80,8.0
+single_tile,rotation + LC,7,rm,control,10,94,9.4
+single_tile,rotation + LC,7,rm,filler,43,64,1.4883720930232558
+single_tile,rotation + LC,1,baseline,reward,1,14,14.0
+single_tile,rotation + LC,1,baseline,landmark,10,58,5.8
+single_tile,rotation + LC,1,baseline,control,10,90,9.0
+single_tile,rotation + LC,1,baseline,filler,43,56,1.302325581395349
+single_tile,rotation + LC,1,rm,reward,1,20,20.0
+single_tile,rotation + LC,1,rm,landmark,10,65,6.5
+single_tile,rotation + LC,1,rm,control,10,84,8.4
+single_tile,rotation + LC,1,rm,filler,43,80,1.8604651162790697
+single_tile,rotation + LC,2,baseline,reward,1,10,10.0
+single_tile,rotation + LC,2,baseline,landmark,10,70,7.0
+single_tile,rotation + LC,2,baseline,control,10,90,9.0
+single_tile,rotation + LC,2,baseline,filler,43,58,1.3488372093023255
+single_tile,rotation + LC,2,rm,reward,1,20,20.0
+single_tile,rotation + LC,2,rm,landmark,10,78,7.8
+single_tile,rotation + LC,2,rm,control,10,63,6.3
+single_tile,rotation + LC,2,rm,filler,43,71,1.6511627906976745
+single_tile,rotation + LC,3,baseline,reward,1,15,15.0
+single_tile,rotation + LC,3,baseline,landmark,10,89,8.9
+single_tile,rotation + LC,3,baseline,control,10,72,7.2
+single_tile,rotation + LC,3,baseline,filler,43,75,1.744186046511628
+single_tile,rotation + LC,3,rm,reward,1,20,20.0
+single_tile,rotation + LC,3,rm,landmark,10,102,10.2
+single_tile,rotation + LC,3,rm,control,10,87,8.7
+single_tile,rotation + LC,3,rm,filler,43,84,1.9534883720930232
+single_tile,"rotation + LC, no shuffle",42,baseline,reward,1,0,0.0
+single_tile,"rotation + LC, no shuffle",42,baseline,landmark,10,20,2.0
+single_tile,"rotation + LC, no shuffle",42,baseline,control,10,0,0.0
+single_tile,"rotation + LC, no shuffle",42,baseline,filler,43,68,1.5813953488372092
+single_tile,"rotation + LC, no shuffle",42,rm,reward,1,0,0.0
+single_tile,"rotation + LC, no shuffle",42,rm,landmark,10,11,1.1
+single_tile,"rotation + LC, no shuffle",42,rm,control,10,0,0.0
+single_tile,"rotation + LC, no shuffle",42,rm,filler,43,75,1.744186046511628
+single_tile,"rotation + LC, no shuffle",7,baseline,reward,1,15,15.0
+single_tile,"rotation + LC, no shuffle",7,baseline,landmark,10,125,12.5
+single_tile,"rotation + LC, no shuffle",7,baseline,control,10,65,6.5
+single_tile,"rotation + LC, no shuffle",7,baseline,filler,43,58,1.3488372093023255
+single_tile,"rotation + LC, no shuffle",7,rm,reward,1,23,23.0
+single_tile,"rotation + LC, no shuffle",7,rm,landmark,10,133,13.3
+single_tile,"rotation + LC, no shuffle",7,rm,control,10,88,8.8
+single_tile,"rotation + LC, no shuffle",7,rm,filler,43,57,1.3255813953488371
+single_tile,"rotation + LC, no shuffle",1,baseline,reward,1,8,8.0
+single_tile,"rotation + LC, no shuffle",1,baseline,landmark,10,69,6.9
+single_tile,"rotation + LC, no shuffle",1,baseline,control,10,54,5.4
+single_tile,"rotation + LC, no shuffle",1,baseline,filler,43,54,1.255813953488372
+single_tile,"rotation + LC, no shuffle",1,rm,reward,1,13,13.0
+single_tile,"rotation + LC, no shuffle",1,rm,landmark,10,69,6.9
+single_tile,"rotation + LC, no shuffle",1,rm,control,10,65,6.5
+single_tile,"rotation + LC, no shuffle",1,rm,filler,43,86,2.0
+single_tile,"rotation + LC, no shuffle",2,baseline,reward,1,14,14.0
+single_tile,"rotation + LC, no shuffle",2,baseline,landmark,10,131,13.1
+single_tile,"rotation + LC, no shuffle",2,baseline,control,10,58,5.8
+single_tile,"rotation + LC, no shuffle",2,baseline,filler,43,26,0.6046511627906976
+single_tile,"rotation + LC, no shuffle",2,rm,reward,1,16,16.0
+single_tile,"rotation + LC, no shuffle",2,rm,landmark,10,116,11.6
+single_tile,"rotation + LC, no shuffle",2,rm,control,10,79,7.9
+single_tile,"rotation + LC, no shuffle",2,rm,filler,43,58,1.3488372093023255
+single_tile,"rotation + LC, no shuffle",3,baseline,reward,1,11,11.0
+single_tile,"rotation + LC, no shuffle",3,baseline,landmark,10,63,6.3
+single_tile,"rotation + LC, no shuffle",3,baseline,control,10,52,5.2
+single_tile,"rotation + LC, no shuffle",3,baseline,filler,43,59,1.372093023255814
+single_tile,"rotation + LC, no shuffle",3,rm,reward,1,15,15.0
+single_tile,"rotation + LC, no shuffle",3,rm,landmark,10,69,6.9
+single_tile,"rotation + LC, no shuffle",3,rm,control,10,74,7.4
+single_tile,"rotation + LC, no shuffle",3,rm,filler,43,55,1.2790697674418605
+mixed_tile,no rotation,42,baseline,reward,1,0,0.0
+mixed_tile,no rotation,42,baseline,landmark,10,30,3.0
+mixed_tile,no rotation,42,baseline,control,10,0,0.0
+mixed_tile,no rotation,42,baseline,filler,43,191,4.441860465116279
+mixed_tile,no rotation,42,rm,reward,1,0,0.0
+mixed_tile,no rotation,42,rm,landmark,10,40,4.0
+mixed_tile,no rotation,42,rm,control,10,0,0.0
+mixed_tile,no rotation,42,rm,filler,43,181,4.209302325581396
+mixed_tile,no rotation,7,baseline,reward,1,4,4.0
+mixed_tile,no rotation,7,baseline,landmark,10,58,5.8
+mixed_tile,no rotation,7,baseline,control,10,57,5.7
+mixed_tile,no rotation,7,baseline,filler,43,211,4.906976744186046
+mixed_tile,no rotation,7,rm,reward,1,11,11.0
+mixed_tile,no rotation,7,rm,landmark,10,68,6.8
+mixed_tile,no rotation,7,rm,control,10,56,5.6
+mixed_tile,no rotation,7,rm,filler,43,159,3.697674418604651
+mixed_tile,no rotation,1,baseline,reward,1,2,2.0
+mixed_tile,no rotation,1,baseline,landmark,10,53,5.3
+mixed_tile,no rotation,1,baseline,control,10,60,6.0
+mixed_tile,no rotation,1,baseline,filler,43,207,4.813953488372093
+mixed_tile,no rotation,1,rm,reward,1,5,5.0
+mixed_tile,no rotation,1,rm,landmark,10,69,6.9
+mixed_tile,no rotation,1,rm,control,10,57,5.7
+mixed_tile,no rotation,1,rm,filler,43,241,5.604651162790698
+mixed_tile,no rotation,2,baseline,reward,1,6,6.0
+mixed_tile,no rotation,2,baseline,landmark,10,77,7.7
+mixed_tile,no rotation,2,baseline,control,10,41,4.1
+mixed_tile,no rotation,2,baseline,filler,43,233,5.4186046511627906
+mixed_tile,no rotation,2,rm,reward,1,7,7.0
+mixed_tile,no rotation,2,rm,landmark,10,113,11.3
+mixed_tile,no rotation,2,rm,control,10,58,5.8
+mixed_tile,no rotation,2,rm,filler,43,159,3.697674418604651
+mixed_tile,no rotation,3,baseline,reward,1,5,5.0
+mixed_tile,no rotation,3,baseline,landmark,10,71,7.1
+mixed_tile,no rotation,3,baseline,control,10,34,3.4
+mixed_tile,no rotation,3,baseline,filler,43,206,4.790697674418604
+mixed_tile,no rotation,3,rm,reward,1,11,11.0
+mixed_tile,no rotation,3,rm,landmark,10,78,7.8
+mixed_tile,no rotation,3,rm,control,10,17,1.7
+mixed_tile,no rotation,3,rm,filler,43,184,4.27906976744186
+mixed_tile,rotation,42,baseline,reward,1,0,0.0
+mixed_tile,rotation,42,baseline,landmark,10,0,0.0
+mixed_tile,rotation,42,baseline,control,10,0,0.0
+mixed_tile,rotation,42,baseline,filler,43,271,6.3023255813953485
+mixed_tile,rotation,42,rm,reward,1,0,0.0
+mixed_tile,rotation,42,rm,landmark,10,0,0.0
+mixed_tile,rotation,42,rm,control,10,0,0.0
+mixed_tile,rotation,42,rm,filler,43,245,5.6976744186046515
+mixed_tile,rotation,7,baseline,reward,1,8,8.0
+mixed_tile,rotation,7,baseline,landmark,10,82,8.2
+mixed_tile,rotation,7,baseline,control,10,66,6.6
+mixed_tile,rotation,7,baseline,filler,43,190,4.4186046511627906
+mixed_tile,rotation,7,rm,reward,1,7,7.0
+mixed_tile,rotation,7,rm,landmark,10,70,7.0
+mixed_tile,rotation,7,rm,control,10,88,8.8
+mixed_tile,rotation,7,rm,filler,43,195,4.534883720930233
+mixed_tile,rotation,1,baseline,reward,1,2,2.0
+mixed_tile,rotation,1,baseline,landmark,10,34,3.4
+mixed_tile,rotation,1,baseline,control,10,56,5.6
+mixed_tile,rotation,1,baseline,filler,43,214,4.976744186046512
+mixed_tile,rotation,1,rm,reward,1,7,7.0
+mixed_tile,rotation,1,rm,landmark,10,60,6.0
+mixed_tile,rotation,1,rm,control,10,52,5.2
+mixed_tile,rotation,1,rm,filler,43,242,5.627906976744186
+mixed_tile,rotation,2,baseline,reward,1,5,5.0
+mixed_tile,rotation,2,baseline,landmark,10,78,7.8
+mixed_tile,rotation,2,baseline,control,10,70,7.0
+mixed_tile,rotation,2,baseline,filler,43,213,4.953488372093023
+mixed_tile,rotation,2,rm,reward,1,6,6.0
+mixed_tile,rotation,2,rm,landmark,10,81,8.1
+mixed_tile,rotation,2,rm,control,10,67,6.7
+mixed_tile,rotation,2,rm,filler,43,224,5.209302325581396
+mixed_tile,rotation,3,baseline,reward,1,3,3.0
+mixed_tile,rotation,3,baseline,landmark,10,45,4.5
+mixed_tile,rotation,3,baseline,control,10,68,6.8
+mixed_tile,rotation,3,baseline,filler,43,230,5.348837209302325
+mixed_tile,rotation,3,rm,reward,1,4,4.0
+mixed_tile,rotation,3,rm,landmark,10,58,5.8
+mixed_tile,rotation,3,rm,control,10,69,6.9
+mixed_tile,rotation,3,rm,filler,43,239,5.558139534883721
+mixed_tile,rotation + LC,42,baseline,reward,1,0,0.0
+mixed_tile,rotation + LC,42,baseline,landmark,10,0,0.0
+mixed_tile,rotation + LC,42,baseline,control,10,0,0.0
+mixed_tile,rotation + LC,42,baseline,filler,43,267,6.209302325581396
+mixed_tile,rotation + LC,42,rm,reward,1,0,0.0
+mixed_tile,rotation + LC,42,rm,landmark,10,0,0.0
+mixed_tile,rotation + LC,42,rm,control,10,0,0.0
+mixed_tile,rotation + LC,42,rm,filler,43,270,6.27906976744186
+mixed_tile,rotation + LC,7,baseline,reward,1,4,4.0
+mixed_tile,rotation + LC,7,baseline,landmark,10,97,9.7
+mixed_tile,rotation + LC,7,baseline,control,10,57,5.7
+mixed_tile,rotation + LC,7,baseline,filler,43,211,4.906976744186046
+mixed_tile,rotation + LC,7,rm,reward,1,8,8.0
+mixed_tile,rotation + LC,7,rm,landmark,10,70,7.0
+mixed_tile,rotation + LC,7,rm,control,10,79,7.9
+mixed_tile,rotation + LC,7,rm,filler,43,231,5.372093023255814
+mixed_tile,rotation + LC,1,baseline,reward,1,9,9.0
+mixed_tile,rotation + LC,1,baseline,landmark,10,60,6.0
+mixed_tile,rotation + LC,1,baseline,control,10,54,5.4
+mixed_tile,rotation + LC,1,baseline,filler,43,227,5.27906976744186
+mixed_tile,rotation + LC,1,rm,reward,1,4,4.0
+mixed_tile,rotation + LC,1,rm,landmark,10,53,5.3
+mixed_tile,rotation + LC,1,rm,control,10,53,5.3
+mixed_tile,rotation + LC,1,rm,filler,43,244,5.674418604651163
+mixed_tile,rotation + LC,2,baseline,reward,1,5,5.0
+mixed_tile,rotation + LC,2,baseline,landmark,10,71,7.1
+mixed_tile,rotation + LC,2,baseline,control,10,77,7.7
+mixed_tile,rotation + LC,2,baseline,filler,43,221,5.1395348837209305
+mixed_tile,rotation + LC,2,rm,reward,1,4,4.0
+mixed_tile,rotation + LC,2,rm,landmark,10,93,9.3
+mixed_tile,rotation + LC,2,rm,control,10,62,6.2
+mixed_tile,rotation + LC,2,rm,filler,43,228,5.3023255813953485
+mixed_tile,rotation + LC,3,baseline,reward,1,6,6.0
+mixed_tile,rotation + LC,3,baseline,landmark,10,24,2.4
+mixed_tile,rotation + LC,3,baseline,control,10,80,8.0
+mixed_tile,rotation + LC,3,baseline,filler,43,209,4.8604651162790695
+mixed_tile,rotation + LC,3,rm,reward,1,6,6.0
+mixed_tile,rotation + LC,3,rm,landmark,10,55,5.5
+mixed_tile,rotation + LC,3,rm,control,10,78,7.8
+mixed_tile,rotation + LC,3,rm,filler,43,241,5.604651162790698
+mixed_tile,"rotation + LC, no shuffle",42,baseline,reward,1,0,0.0
+mixed_tile,"rotation + LC, no shuffle",42,baseline,landmark,10,41,4.1
+mixed_tile,"rotation + LC, no shuffle",42,baseline,control,10,0,0.0
+mixed_tile,"rotation + LC, no shuffle",42,baseline,filler,43,174,4.046511627906977
+mixed_tile,"rotation + LC, no shuffle",42,rm,reward,1,0,0.0
+mixed_tile,"rotation + LC, no shuffle",42,rm,landmark,10,39,3.9
+mixed_tile,"rotation + LC, no shuffle",42,rm,control,10,0,0.0
+mixed_tile,"rotation + LC, no shuffle",42,rm,filler,43,188,4.372093023255814
+mixed_tile,"rotation + LC, no shuffle",7,baseline,reward,1,9,9.0
+mixed_tile,"rotation + LC, no shuffle",7,baseline,landmark,10,77,7.7
+mixed_tile,"rotation + LC, no shuffle",7,baseline,control,10,69,6.9
+mixed_tile,"rotation + LC, no shuffle",7,baseline,filler,43,189,4.395348837209302
+mixed_tile,"rotation + LC, no shuffle",7,rm,reward,1,8,8.0
+mixed_tile,"rotation + LC, no shuffle",7,rm,landmark,10,75,7.5
+mixed_tile,"rotation + LC, no shuffle",7,rm,control,10,66,6.6
+mixed_tile,"rotation + LC, no shuffle",7,rm,filler,43,232,5.395348837209302
+mixed_tile,"rotation + LC, no shuffle",1,baseline,reward,1,6,6.0
+mixed_tile,"rotation + LC, no shuffle",1,baseline,landmark,10,71,7.1
+mixed_tile,"rotation + LC, no shuffle",1,baseline,control,10,72,7.2
+mixed_tile,"rotation + LC, no shuffle",1,baseline,filler,43,217,5.046511627906977
+mixed_tile,"rotation + LC, no shuffle",1,rm,reward,1,6,6.0
+mixed_tile,"rotation + LC, no shuffle",1,rm,landmark,10,67,6.7
+mixed_tile,"rotation + LC, no shuffle",1,rm,control,10,56,5.6
+mixed_tile,"rotation + LC, no shuffle",1,rm,filler,43,198,4.604651162790698
+mixed_tile,"rotation + LC, no shuffle",2,baseline,reward,1,7,7.0
+mixed_tile,"rotation + LC, no shuffle",2,baseline,landmark,10,73,7.3
+mixed_tile,"rotation + LC, no shuffle",2,baseline,control,10,33,3.3
+mixed_tile,"rotation + LC, no shuffle",2,baseline,filler,43,237,5.511627906976744
+mixed_tile,"rotation + LC, no shuffle",2,rm,reward,1,7,7.0
+mixed_tile,"rotation + LC, no shuffle",2,rm,landmark,10,89,8.9
+mixed_tile,"rotation + LC, no shuffle",2,rm,control,10,65,6.5
+mixed_tile,"rotation + LC, no shuffle",2,rm,filler,43,179,4.162790697674419
+mixed_tile,"rotation + LC, no shuffle",3,baseline,reward,1,7,7.0
+mixed_tile,"rotation + LC, no shuffle",3,baseline,landmark,10,103,10.3
+mixed_tile,"rotation + LC, no shuffle",3,baseline,control,10,23,2.3
+mixed_tile,"rotation + LC, no shuffle",3,baseline,filler,43,197,4.5813953488372094
+mixed_tile,"rotation + LC, no shuffle",3,rm,reward,1,12,12.0
+mixed_tile,"rotation + LC, no shuffle",3,rm,landmark,10,78,7.8
+mixed_tile,"rotation + LC, no shuffle",3,rm,control,10,30,3.0
+mixed_tile,"rotation + LC, no shuffle",3,rm,filler,43,199,4.627906976744186

@@ -1,0 +1,7 @@
+population,group,n,predicted_landmark_identity_rate
+train_home_noshuffle,bl_real,640,0.9984375
+train_home_noshuffle,bl_control,640,0.14375
+shuffle_enabled_transfer,rm_real,800,1.0
+shuffle_enabled_transfer,rm_control,800,0.17
+shuffle_enabled_transfer,bl_real,800,1.0
+shuffle_enabled_transfer,bl_control,800,0.16625

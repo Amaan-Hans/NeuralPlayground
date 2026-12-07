@@ -1,0 +1,17 @@
+test,group,n,predicted_positive_rate
+"rotation ON, no LC",rm_real,154,0.935064935064935
+"rotation ON, no LC",rm_control,161,0.15527950310559005
+"rotation ON, no LC",bl_real,160,0.9125
+"rotation ON, no LC",bl_control,165,0.14545454545454545
+"rotation ON, LC",rm_real,154,0.935064935064935
+"rotation ON, LC",rm_control,161,0.15527950310559005
+"rotation ON, LC",bl_real,160,0.78125
+"rotation ON, LC",bl_control,165,0.14545454545454545
+"rotation OFF, no LC",rm_real,154,0.948051948051948
+"rotation OFF, no LC",rm_control,161,0.17391304347826086
+"rotation OFF, no LC",bl_real,160,0.6
+"rotation OFF, no LC",bl_control,165,0.17575757575757575
+"rotation OFF, LC",rm_real,154,0.9675324675324676
+"rotation OFF, LC",rm_control,161,0.17391304347826086
+"rotation OFF, LC",bl_real,160,0.54375
+"rotation OFF, LC",bl_control,165,0.17575757575757575

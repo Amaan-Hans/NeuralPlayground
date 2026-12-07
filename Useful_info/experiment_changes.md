@@ -1745,3 +1745,210 @@ home rate jumped from 0.04-0.39 in the original campaign to 0.54-0.91 here
 in random walk) - the ON-pair "baseline real landmarks look valuable"
 effect appears to be a property of the random-walk-trained classifier
 itself (and decoy-tiling), not something introduced by the loop transfer.
+
+## Update 2026-11-14 through 2026-11-27: sparse square-loop continued-training
+## campaign - real reward-relocation inference, not just value decodability
+
+New campaign, distinct from everything above: takes the 20 mixed-tile
+(decoytile) rotation-ON checkpoints and continues REAL training
+(`agent.update()`, gradient+Hebbian+TD, not a frozen probe) on a simplified
+14-state square loop with only 2 explicit value landmarks (distances 3 and 1
+before reward - "value obj, random obj, value obj, reward obj"), for 5000
+episodes, with the reward+landmarks shifting by 1 loop-state at episode
+2500. Code: `loop_square_sparse_setup.py`, `whittington_2020_loop_square_sparse_finetune_run.py`,
+`submit_loop_square_sparse_finetune.py`. New `agent.last_forward` attribute
+added to `Whittington2020` (`whittington_2020.py`) exposes `update()`'s own
+forward pass for free, so predictions can be read off without a second
+forward pass. Full numbers/tables for everything below are compiled under
+`Thesis2/sqsparse_loop_finetune*/`.
+
+**Headline finding: `rm_lc` can infer the new reward's location with ZERO
+direct experience there.** At episode 2501 (the very first post-shift
+step, before any Hebbian exposure to the new position), `rm_lc` correctly
+predicts the reward object ~21-25% of the time pooled across 5 seeds vs
+~0-6% for `baseline`/`rm`/`baseline_lc` (two-proportion z-test vs baseline:
+z=7.98, p=1.6e-15). Confirmed NOT a metric artifact by direct raw-id
+inspection (literal `pred_id == reward_object_id`, not a category-match
+coincidence) and by a category-specificity check: the gap appears ONLY in
+the `reward` category, not in `control`/`filler` (both ~unchanged by the
+shift, both show no condition gap) or even in `landmark` (the other
+value-carrying category, ~0 for every condition in this window) - ruling
+out "`rm_lc` is just generically better," isolating the effect to the one
+category whose identity is exactly what TD(0) value bootstraps from.
+
+**Mechanism:** `td.V` is keyed by `held_landmark` id (object identity, NOT
+physical state - `td_value_head.py`'s own docstring is stale/wrong on this;
+the real key comes from `whittington_2020.py`'s `batch_act()`). Since the
+shift relabels positions but not identities, `V(landmark 1)`'s already-high
+learned value carries over the shift instantly, with zero relearning
+needed - confirmed directly: `apply_shift()` in `loop_square_sparse_setup.py`
+touches `env.objects`/`agent.reward_state_ids` but never `agent.td.V`. The
+agent walks past the (also-relocated) near landmark one step before
+reaching the new reward position in the same lap, so the already-correct
+value signal gets injected via `x_c` into the very next step's generative
+prediction - explaining why the effect needs no new experience at all.
+
+**Place-cell remapping (separate investigation, same campaign's
+checkpoints):** does the place-cell code that fired at the old reward
+position remap to the new one? Rebuilt fresh via `check_value_pullback.py`-
+style replay (Hebbian/TD/optimizer state isn't persisted in checkpoints, so
+this re-warms 2500 episodes on the pre-shift layout before applying the
+real shift). Yes, universally - `remap_ratio` (new-position reactivation of
+the same top-15 pre-shift "reward cells") is >0.5 in **20/20** runs (5
+seeds x 4 conditions). But completeness of the handover differs by
+condition: `baseline`/`baseline_lc` fully vacate the old position in most
+seeds (median `stay_ratio`=0.000, 3-4/5 seeds exactly zero); `rm`/`rm_lc`
+**never** fully vacate (0/5 seeds each below a 0.05 stay-ratio threshold,
+retaining 10-98% of original firing at the old position even 60 episodes
+later). Tried to find whether value-carrying conditions recruit *more*
+dedicated reward cells (not just handle handover differently) via 3
+different population-level metrics (per-cell selectivity threshold, total
+population mass share, peak-position census, including restricted to just
+the finest-scale frequency module) - none showed a reliable,
+condition-distinguishing signal; this remains an open question, not a
+negative finding to report as fact.
+
+**Reverse-shift control (backward instead of forward):** same campaign,
+same checkpoints, `shift_direction=-1` instead of +1 (`value_block()` called
+with `REWARD_LOOP_IDX - 1`). The `rm_lc` zero-shot advantage **collapses
+almost entirely** - 0.6% vs baseline's 0% (not significant, p=0.08) - vs
+24.6% in the forward direction. Root cause, mechanistically clean: it's not
+about direction per se, it's about which slot the new reward lands on.
+Forward shift lands the new reward on the always-kept-clear
+`RESERVED_OPEN_OFFSET` slot (no competing memory). Backward shift lands the
+new reward exactly on the OLD near-landmark's position - a slot with 2500
+episodes of strong, specific "this is landmark id 1" reinforcement that the
+value cue now has to fight and, within a few episodes, loses to. Takeaway:
+the value signal can win reward-location inference against *no* competing
+memory, but isn't yet strong enough (within a handful of episodes) to
+override a well-established competing identity association.
+
+**Landmark-cue ablations (forward shift, otherwise identical):**
+`active_landmarks` parameter added to `build_square_env_agent()` (keeps the
+remaining landmark's ORIGINAL object id when the other is removed - critical,
+since relabelling it would confound "cue removed" with "cue mislabelled";
+the removed landmark's slot folds entirely into the general
+reshuffling-eligible pool, not frozen filler). Two 20-job campaigns:
+`_nofar` (far landmark, dist-3, removed) and `_nonear` (near landmark,
+dist-1, removed). Result: **removing EITHER single landmark completely and
+consistently abolishes `rm_lc`'s zero-shot advantage** - 0.000 in every
+single one of 5 seeds, in BOTH ablations (not pooled-average noise, exact
+per-seed zero). Confirms the effect genuinely depends on the value cues
+themselves, not on some more general property of the loop. Mildly
+surprising relative to the mechanistic story above (which implicates the
+*near* cue specifically, via direct walk-adjacency to the reward step): losing
+the *far* cue alone is just as damaging, suggesting the two cues may need to
+work together (e.g. the far cue establishing lap/context, or both jointly
+shaping the learned TD value gradient) rather than the near cue alone being
+sufficient. (One number from `_nofar`'s pooled table - plain `rm`=0.194 -
+is a single-seed outlier (seed 7 alone =0.906, others ~0) and should not be
+read as a real effect.)
+
+**Recovery-speed methodology bug and correction (relevant to recovery-speed
+claims anywhere in this project):** an early "episodes-to-recover" check
+used a rolling window computed over the FULL series (pre+post shift
+together) - letting pre-shift near-ceiling episodes leak into the
+"post-shift" rolling average right at the boundary, falsely reporting
+~1-episode recovery for nearly every condition and leading to a wrong
+"recovery is instantaneous, no meaningful RM/LC difference, ceiling effect"
+conclusion. **Fix:** compute the rolling window purely within the
+post-shift slice (`post = g[g.episode > SHIFT]`, then roll on `post` alone,
+never on the full series). Corrected result: recovery takes tens of
+episodes, not 1, and differs meaningfully by condition - `baseline` is
+consistently fastest to recover landmark identity (mean ~31 episodes to
+90% of ceiling), `baseline_lc` is consistently slowest (~44 episodes);
+`rm_lc` sits second-fastest, ahead of both `rm` and `baseline_lc`. Reading:
+LC gating alone is not a faster-rebinding mechanism (it's the slowest
+condition without a value signal to pair with) - it only pays off *combined
+with* value (`rm_lc` clearly beats `rm` on both landmark and reward
+recovery speed). The zero-shot finding above (filtered on exact episode
+numbers, no rolling window) was never affected by this bug.
+
+## Update 2026-12-07: value-lesion causal ablation - the zero-shot advantage
+## needs the LIVE value signal, not just rm_lc's trained weights
+
+**Design:** load the fully-trained `rm`/`rm_lc` checkpoints (weights, LC
+gate, everything intact), then set `agent.use_reward = False` before the
+fine-tune/shift run. This disables only the live TD-value scalar written
+into `x_c` at inference - the network never receives it this run, even
+though the checkpoint's own trained weights and dedicated value dimension
+are otherwise untouched.
+
+| Condition | Zero-shot reward accuracy (ep. 2501) | 95% CI | n |
+|---|---|---|---|
+| `baseline` | 0.000 | [0.000, 0.023] | 160 |
+| `rm` (value-intact) | 0.000 | [0.000, 0.023] | 160 |
+| `rm` + value lesioned | 0.013 | [0.003, 0.044] | 160 |
+| `baseline_lc` | 0.050 | [0.026, 0.096] | 160 |
+| **`rm_lc` + value lesioned** | **0.000** | [0.000, 0.023] | 160 |
+| `rm_lc` (value-intact) | **0.213** | [0.156, 0.282] | 160 |
+
+`rm_lc` lesioned vs. intact: z=-6.17, p=6.9e-10 - the advantage disappears
+almost entirely when the live signal is removed, landing at/below
+`baseline_lc`'s level (both near-floor, likely floor noise rather than a
+true below-baseline effect: z=-2.86, p=0.0042 vs `baseline_lc`). `rm`
+lesioned vs. intact/baseline: z=1.42, p=0.156, no reliable change. **5/5
+seeds (42, 7, 1, 2, 3) were flat zero individually for both lesioned
+conditions** - not a pooled-average artifact.
+
+**Finding:** confirms the effect is carried entirely by the live TD value
+number injected at inference time, not by anything the rm_lc-trained
+weights picked up structurally. LC gating contributes its own small,
+independent edge (`baseline_lc`=0.050 vs `baseline`/`rm`=0.000); the large
+effect requires both LC gating *and* the live value signal together.
+
+Data: `Thesis2/sqsparse_loop_finetune_novalue/seed{42,7,1,2,3}_{rm,rm_lc}_episodes.csv`
+(cluster jobs 96514-96523, `experiments/random/seed_<seed>_loop_square_sparse_finetune_novalue/<rm|rm_lc>/`,
+produced by `whittington_2020_loop_square_sparse_finetune_run.py` with
+`TEM_DISABLE_VALUE=1`, submitted via `submit_loop_square_sparse_finetune.py --disable-value`).
+Value-intact reference numbers: `Thesis2/sqsparse_loop_finetune/zeroshot_reward_accuracy_pooled.csv`.
+
+## Update 2026-12-07: has_value classifier - decoy-tiling closes the
+## baseline-vs-rm gap in BOTH the own-domain and cross-protocol-transfer
+## tests, except in noshuffle, which reverses
+
+Revisited the decoy-vs-original `has_value` classifier comparison (own
+numbers already in this doc, Update 2026-11-04 entries) alongside a NEW
+no-decoy version of the cross-protocol transfer test (train on random-walk
+trajectories only, freeze, apply cold to the loop probe's own place-cell
+snapshots), to directly compare against the existing decoy-tiled transfer
+result:
+
+| Condition | Transfer test, no-decoy (pre/post avg) | Transfer test, decoy (pre/post avg) | Delta |
+|---|---|---|---|
+| baseline | 0.621 | 0.941 | +0.321 |
+| baseline_lc | 0.108 | 0.827 | +0.718 |
+| rm | 0.958 | 1.000 | +0.041 |
+| rm_lc | 0.918 | 0.954 | +0.036 |
+| baseline_noshuffle | 0.455 | **0.325** | **-0.130** |
+| rm_noshuffle | 0.845 | 0.941 | +0.097 |
+| baseline_lc_noshuffle | 0.206 | 0.299 | +0.093 |
+| rm_lc_noshuffle | 0.858 | 0.929 | +0.072 |
+
+Confirms the own-domain finding (decoy-tiling inflates `bl_real`, closing
+the gap with `rm_real`) survives true cross-protocol transfer for the
+shuffle-ON pairs - but `baseline_noshuffle`/`baseline_lc_noshuffle` reverse
+direction, dropping slightly under decoy instead of rising. Both rm
+conditions (which have a genuine value signal) rise under decoy regardless
+of shuffling.
+
+**Working theory (user's, not yet validated):** TEM's sensory temporal
+filter, `Model.x_prev2x()` (`whittington_2020_extras/whittington_2020_model.py:1054-1087`),
+computes per frequency module $x^f_t = (1-\alpha_f)x^f_{t-1} + \alpha_f x^f_{c,t}$
+- an exponentially-weighted accumulation over the ENTIRE visitation history
+(unrolls to $x_t=\alpha\sum_k(1-\alpha)^k x_{c,t-k}$), with $\alpha_f$
+learned per module (initialized from `f_initial=[0.99,0.3,0.09,0.03,0.01]`
+per `whittington_2020_parameters.py:206`, slow modules barely update per
+step). Candidate explanation: under decoy-tiling, a long run of identical
+repeated decoy observations dominates the filtered $x_t$ for low-frequency
+modules, and that blended trace bleeds into nearby real-landmark
+representations, inflating baseline's spurious value-classifier rate
+without any real value signal present. **Not yet explained by this
+theory:** `baseline_noshuffle`'s reversal - the effect seems to need the
+ongoing control-landmark reshuffling to interact with decoy repetition,
+not just repeated exposure on its own. Open question, worth a dedicated
+ablation (e.g. decoy-tiling with reshuffling disabled at various
+intervals) before presenting this as a general mechanism.
+
+Figures: `Thesis2/figures/value_decodability_single_vs_decoy_by_agent.png`,
+`Thesis2/figures/value_decodability_transfer_single_vs_decoy_by_agent.png`.

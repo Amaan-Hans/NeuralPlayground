@@ -1,0 +1,61 @@
+tile_type,pair,seed,half,auc,bl_real_rate,rm_real_rate
+single_tile,"rotation ON, no LC",42,pre,0.977796052631579,0.02631578947368421,0.8552631578947368
+single_tile,"rotation ON, no LC",42,post,0.9723437500000001,0.0375,0.85625
+single_tile,"rotation ON, no LC",7,pre,0.9983552631578947,0.05921052631578947,0.993421052631579
+single_tile,"rotation ON, no LC",7,post,0.998984375,0.0625,0.99375
+single_tile,"rotation ON, no LC",1,pre,0.9978791551246536,0.2631578947368421,1.0
+single_tile,"rotation ON, no LC",1,post,0.9909765625,0.19375,1.0
+single_tile,"rotation ON, no LC",2,pre,0.9126125346260389,0.2236842105263158,0.8881578947368421
+single_tile,"rotation ON, no LC",2,post,0.9608203124999999,0.1625,0.94375
+single_tile,"rotation ON, no LC",3,pre,0.9987448060941828,0.013157894736842105,1.0
+single_tile,"rotation ON, no LC",3,post,0.9962109375,0.04375,1.0
+single_tile,"rotation ON, LC",42,pre,0.9311807479224377,0.23684210526315788,0.9078947368421053
+single_tile,"rotation ON, LC",42,post,0.9176953125,0.3875,0.91875
+single_tile,"rotation ON, LC",7,pre,0.929016620498615,0.7368421052631579,1.0
+single_tile,"rotation ON, LC",7,post,0.9154296875,0.8125,1.0
+single_tile,"rotation ON, LC",1,pre,1.0,0.0,1.0
+single_tile,"rotation ON, LC",1,post,1.0,0.0,1.0
+single_tile,"rotation ON, LC",2,pre,0.6881925207756233,0.40789473684210525,0.8618421052631579
+single_tile,"rotation ON, LC",2,post,0.6601953125,0.38125,0.7625
+single_tile,"rotation ON, LC",3,pre,1.0,0.0,1.0
+single_tile,"rotation ON, LC",3,post,1.0,0.0,1.0
+single_tile,"rotation OFF, no LC",42,pre,1.0,0.0,1.0
+single_tile,"rotation OFF, no LC",42,post,1.0,0.0,1.0
+single_tile,"rotation OFF, no LC",7,pre,0.8781596260387812,0.24342105263157895,0.8947368421052632
+single_tile,"rotation OFF, no LC",7,post,0.7801171874999999,0.2625,0.75
+single_tile,"rotation OFF, no LC",1,pre,0.950831024930748,0.24342105263157895,0.9605263157894737
+single_tile,"rotation OFF, no LC",1,post,0.9305468749999999,0.25,0.94375
+single_tile,"rotation OFF, no LC",2,pre,1.0,0.0,0.9802631578947368
+single_tile,"rotation OFF, no LC",2,post,0.997109375,0.03125,0.99375
+single_tile,"rotation OFF, no LC",3,pre,0.8754328254847645,0.0,0.40789473684210525
+single_tile,"rotation OFF, no LC",3,post,0.8592578125,0.0,0.2875
+mixed_tile,"rotation ON, no LC",42,pre,0.9898286011080332,0.05921052631578947,1.0
+mixed_tile,"rotation ON, no LC",42,post,0.954140625,0.11875,1.0
+mixed_tile,"rotation ON, no LC",7,pre,0.743031509695291,0.4342105263157895,0.7302631578947368
+mixed_tile,"rotation ON, no LC",7,post,0.6776171875,0.54375,0.69375
+mixed_tile,"rotation ON, no LC",1,pre,0.9880540166204985,0.05263157894736842,0.9802631578947368
+mixed_tile,"rotation ON, no LC",1,post,0.970703125,0.04375,0.94375
+mixed_tile,"rotation ON, no LC",2,pre,0.8192087950138505,0.24342105263157895,0.6578947368421053
+mixed_tile,"rotation ON, no LC",2,post,0.7851953125,0.2375,0.64375
+mixed_tile,"rotation ON, no LC",3,pre,0.8383829639889198,0.039473684210526314,0.5855263157894737
+mixed_tile,"rotation ON, no LC",3,post,0.8802343750000001,0.0875,0.71875
+mixed_tile,"rotation ON, LC",42,pre,0.7881752077562327,0.3026315789473684,0.7236842105263158
+mixed_tile,"rotation ON, LC",42,post,0.7785546875,0.3,0.70625
+mixed_tile,"rotation ON, LC",7,pre,0.8453514542936288,0.21710526315789475,0.7697368421052632
+mixed_tile,"rotation ON, LC",7,post,0.8007031250000001,0.31875,0.74375
+mixed_tile,"rotation ON, LC",1,pre,0.87976108033241,0.25,0.7763157894736842
+mixed_tile,"rotation ON, LC",1,post,0.80546875,0.2625,0.69375
+mixed_tile,"rotation ON, LC",2,pre,0.7976973684210525,0.13157894736842105,0.7171052631578947
+mixed_tile,"rotation ON, LC",2,post,0.7907031250000001,0.125,0.68125
+mixed_tile,"rotation ON, LC",3,pre,1.0,0.0,1.0
+mixed_tile,"rotation ON, LC",3,post,0.999453125,0.00625,0.9625
+mixed_tile,"rotation OFF, no LC",42,pre,0.9771035318559557,0.07236842105263158,1.0
+mixed_tile,"rotation OFF, no LC",42,post,0.9622265625,0.11875,1.0
+mixed_tile,"rotation OFF, no LC",7,pre,0.9121364265927978,0.3157894736842105,1.0
+mixed_tile,"rotation OFF, no LC",7,post,0.9578515625,0.125,1.0
+mixed_tile,"rotation OFF, no LC",1,pre,0.7379241689750692,0.40131578947368424,0.6776315789473685
+mixed_tile,"rotation OFF, no LC",1,post,0.7031640625,0.40625,0.675
+mixed_tile,"rotation OFF, no LC",2,pre,0.294494459833795,0.8026315789473685,0.9802631578947368
+mixed_tile,"rotation OFF, no LC",2,post,0.343984375,0.78125,0.98125
+mixed_tile,"rotation OFF, no LC",3,pre,0.9837690443213296,0.07894736842105263,1.0
+mixed_tile,"rotation OFF, no LC",3,post,0.99546875,0.05,1.0

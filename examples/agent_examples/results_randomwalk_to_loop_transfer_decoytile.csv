@@ -1,0 +1,33 @@
+test,half,group,n,predicted_positive_rate,mean_prob
+"rotation ON, no LC",pre,rm_real,760,0.9986842105263158,0.7982003424032749
+"rotation ON, no LC",pre,rm_control,800,0.0,0.013354577594626356
+"rotation ON, no LC",pre,bl_real,760,0.9315789473684211,0.6168827525959539
+"rotation ON, no LC",pre,bl_control,800,0.0,0.003651404770722043
+"rotation ON, no LC",post,rm_real,800,1.0,0.7862555021307129
+"rotation ON, no LC",post,rm_control,800,0.0,0.013588605600796085
+"rotation ON, no LC",post,bl_real,800,0.95,0.6217991348804148
+"rotation ON, no LC",post,bl_control,800,0.0,0.003291269055531747
+"rotation ON, LC",pre,rm_real,760,0.95,0.8068534819763786
+"rotation ON, LC",pre,rm_control,800,0.0,0.0013772838564359382
+"rotation ON, LC",pre,bl_real,760,0.8223684210526315,0.6097227960918614
+"rotation ON, LC",pre,bl_control,800,0.0,1.0889458803495077e-05
+"rotation ON, LC",post,rm_real,800,0.95875,0.7936529678391804
+"rotation ON, LC",post,rm_control,800,0.0,0.0015985142408732572
+"rotation ON, LC",post,bl_real,800,0.83125,0.6089968428611681
+"rotation ON, LC",post,bl_control,800,0.0,8.83030462697409e-06
+"rotation OFF, no LC",pre,rm_real,760,0.9486842105263158,0.7860795134767435
+"rotation OFF, no LC",pre,rm_control,800,0.0,0.007816602608674667
+"rotation OFF, no LC",pre,bl_real,760,0.30657894736842106,0.41634514001875134
+"rotation OFF, no LC",pre,bl_control,800,0.0,6.642524004748076e-05
+"rotation OFF, no LC",post,rm_real,800,0.9325,0.7720421112196285
+"rotation OFF, no LC",post,rm_control,800,0.00125,0.009336800818525054
+"rotation OFF, no LC",post,bl_real,800,0.3425,0.4248048408985112
+"rotation OFF, no LC",post,bl_control,800,0.0,8.609706666295139e-05
+"rotation OFF, LC",pre,rm_real,760,0.9302631578947368,0.7951307561561262
+"rotation OFF, LC",pre,rm_control,800,0.00625,0.015531939101041125
+"rotation OFF, LC",pre,bl_real,760,0.28289473684210525,0.3888375617360221
+"rotation OFF, LC",pre,bl_control,800,0.0,1.8521762695447327e-05
+"rotation OFF, LC",post,rm_real,800,0.92875,0.7865424888598491
+"rotation OFF, LC",post,rm_control,800,0.00375,0.012019677761515118
+"rotation OFF, LC",post,bl_real,800,0.31625,0.3923358716654996
+"rotation OFF, LC",post,bl_control,800,0.0,2.6992583041289573e-05

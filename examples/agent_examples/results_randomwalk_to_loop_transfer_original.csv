@@ -1,0 +1,33 @@
+test,half,group,n,predicted_positive_rate,mean_prob
+"rotation ON, no LC",pre,rm_real,760,0.9776315789473684,0.9040634843451009
+"rotation ON, no LC",pre,rm_control,800,0.0,0.0024082415331727587
+"rotation ON, no LC",pre,bl_real,760,0.6513157894736842,0.5864582719468668
+"rotation ON, no LC",pre,bl_control,800,0.0,7.983720392379925e-06
+"rotation ON, no LC",post,rm_real,800,0.93875,0.8769019137359401
+"rotation ON, no LC",post,rm_control,800,0.0,0.002954937461145726
+"rotation ON, no LC",post,bl_real,800,0.59,0.5629174772154242
+"rotation ON, no LC",post,bl_control,800,0.0,7.316024850724691e-06
+"rotation ON, LC",pre,rm_real,760,0.9289473684210526,0.9160191178869219
+"rotation ON, LC",pre,rm_control,800,0.0075,0.017677569252302176
+"rotation ON, LC",pre,bl_real,760,0.10394736842105264,0.11570744215939859
+"rotation ON, LC",pre,bl_control,800,0.0,4.9912434685956866e-05
+"rotation ON, LC",post,rm_real,800,0.9075,0.8901057447294985
+"rotation ON, LC",post,rm_control,800,0.0075,0.019033092861252553
+"rotation ON, LC",post,bl_real,800,0.1125,0.12947314124165082
+"rotation ON, LC",post,bl_control,800,0.0,7.970196619454827e-05
+"rotation OFF, no LC",pre,rm_real,760,0.8592105263157894,0.828397421031306
+"rotation OFF, no LC",pre,rm_control,800,0.02125,0.029711978792184342
+"rotation OFF, no LC",pre,bl_real,760,0.4421052631578947,0.45682436046700176
+"rotation OFF, no LC",pre,bl_control,800,0.0,9.851063661888665e-05
+"rotation OFF, no LC",post,rm_real,800,0.83,0.7967350974480141
+"rotation OFF, no LC",post,rm_control,800,0.03,0.04122782463040592
+"rotation OFF, no LC",post,bl_real,800,0.4675,0.4761085916938923
+"rotation OFF, no LC",post,bl_control,800,0.0,7.931379872991629e-05
+"rotation OFF, LC",pre,rm_real,760,0.8697368421052631,0.8589741808757544
+"rotation OFF, LC",pre,rm_control,800,0.02125,0.036342971208298096
+"rotation OFF, LC",pre,bl_real,760,0.20921052631578949,0.22430832692624073
+"rotation OFF, LC",pre,bl_control,800,0.0,8.986404169319936e-06
+"rotation OFF, LC",post,rm_real,800,0.84625,0.8346841168005567
+"rotation OFF, LC",post,rm_control,800,0.0325,0.04720268594006192
+"rotation OFF, LC",post,bl_real,800,0.2025,0.21670137934461384
+"rotation OFF, LC",post,bl_control,800,0.0,6.236579398584065e-06

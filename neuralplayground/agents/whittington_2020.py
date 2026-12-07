@@ -231,6 +231,15 @@ class Whittington2020(AgentCore):
         # stay aligned with obs_history regardless of condition - see update().
         self.lc_eps_history = []
         self.lc_gate_history = []
+        # Most recent update()'s per-step forward output (list of Iteration
+        # objects, same `forward` the loss is computed from) - exposed so a
+        # caller can read off x/x_gen predictions for logging (e.g. per-
+        # episode object-prediction accuracy during active training) without
+        # a second redundant forward pass. Still graph-attached until the
+        # NEXT update() call overwrites it (matches retain_graph=True's own
+        # lifetime); a caller that only reads detached values off it (as any
+        # logging code should) is unaffected.
+        self.last_forward = None
 
     def _compute_reward_state_ids(self):
         """Find the state index nearest to reward_location for each environment."""
@@ -485,6 +494,7 @@ class Whittington2020(AgentCore):
         self.episode_count += 1
 
         forward = self.tem(model_input, self.prev_iter)
+        self.last_forward = forward
 
         # Accumulate loss from forward pass
         loss = torch.tensor(0.0, device=self.device)

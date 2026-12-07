@@ -1,0 +1,8 @@
+check,accuracy,balanced_accuracy,auc,p_value
+id-only -> high_value,0.6,0.6,0.632,0.11960132890365449
+distance-only -> high_value,0.86,0.86,0.9386,0.0033222591362126247
+distance+id -> high_value,0.88,0.88,0.932,0.0033222591362126247
+baseline features -> RM's high_value label,0.58,0.5800000000000001,0.622,0.09302325581395349
+RM features -> residualized label,0.89,0.89,0.9356,0.0033222591362126247
+baseline features -> residualized label (sanity null),0.63,0.63,0.6372,0.006644518272425249
+leave-one-seed-out (mean),,0.7833333333333332,,
