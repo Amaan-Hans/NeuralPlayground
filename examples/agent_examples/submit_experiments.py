@@ -267,9 +267,15 @@ def main():
     parser.add_argument("--partition", default="bigbatch")
     parser.add_argument("--qos", default="mss_bigbatch")
     parser.add_argument(
-        "--time-hours", type=float, default=6.0,
-        help="Slurm walltime per job, hours (default 6 — a 5000-episode/100-state run without "
-             "rotation took ~3h; this budgets headroom for rotation + all-envs CSV overhead).",
+        "--time-hours", type=float, default=20.0,
+        help="Slurm walltime per job, hours (default 20 — a real 50k-episode/rotation+CSV run "
+             "(ctrlshuffle25_rewardobj_50k, jobs 66867-66871) took ~16h to COMPLETE; a lower "
+             "default silently truncates training at the walltime limit with exit code 1, not "
+             "a Slurm TIMEOUT state, and nothing written to error.log - looks like a clean "
+             "finish unless you check `sacct ... --format=State,Elapsed` and the last "
+             "`eval ep N` in run.log against your target episode count. Learned the hard way "
+             "from the first ctrlshuffle25_rewardobj_valueinP_50k submission attempt, jobs "
+             "102115-102124, which all died at ~5:58h with the old 6.0 default).",
     )
     parser.add_argument("--cpus-per-task", type=int, default=4)
     parser.add_argument(

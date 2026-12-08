@@ -379,8 +379,12 @@ class OnlineRateMap(object):
 
 
 def check_dir(path):
-    if not os.path.isdir(path):
-        os.makedirs(path)
+    # exist_ok=True (not an isdir() pre-check) - this cluster has been observed
+    # launching a job's srun task more than once under the same allocation, and
+    # two copies calling this concurrently on the same path otherwise race:
+    # isdir() returns False for both, then the second makedirs() hits
+    # FileExistsError even though the directory is now exactly what we want.
+    os.makedirs(path, exist_ok=True)
 
 
 def get_date_time():
