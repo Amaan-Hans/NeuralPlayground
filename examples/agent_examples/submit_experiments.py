@@ -267,15 +267,21 @@ def main():
     parser.add_argument("--partition", default="bigbatch")
     parser.add_argument("--qos", default="mss_bigbatch")
     parser.add_argument(
-        "--time-hours", type=float, default=20.0,
-        help="Slurm walltime per job, hours (default 20 — a real 50k-episode/rotation+CSV run "
-             "(ctrlshuffle25_rewardobj_50k, jobs 66867-66871) took ~16h to COMPLETE; a lower "
-             "default silently truncates training at the walltime limit with exit code 1, not "
-             "a Slurm TIMEOUT state, and nothing written to error.log - looks like a clean "
+        "--time-hours", type=float, default=48.0,
+        help="Slurm walltime per job, hours (default 48 i.e. 2 days - standing default per "
+             "user instruction, since this cluster's node-to-node speed varies a lot (GPU vs "
+             "CPU landing - see reference_cluster_access memory) and a too-tight budget "
+             "silently truncates training at the walltime limit with exit code 1, not a "
+             "Slurm TIMEOUT state, and nothing written to error.log - looks like a clean "
              "finish unless you check `sacct ... --format=State,Elapsed` and the last "
-             "`eval ep N` in run.log against your target episode count. Learned the hard way "
-             "from the first ctrlshuffle25_rewardobj_valueinP_50k submission attempt, jobs "
-             "102115-102124, which all died at ~5:58h with the old 6.0 default).",
+             "`eval ep N` in run.log against your target episode count. A real 50k-episode/ "
+             "rotation+CSV run takes ~15h on a GPU node but 20h+ isn't always enough on a CPU "
+             "node (ctrlshuffle25_rewardobj_valueinP_50k, jobs 102657/102658/102660-663, "
+             "stalled at 43000-50000/50000 with a 20-24h budget on non-GPU nodes). This "
+             "cluster's own cap is 3 days (72h) - 48h leaves headroom under that while still "
+             "comfortably covering a slow/CPU-landed run. A user without write access to "
+             "extend a RUNNING job's limit here (`scontrol update` -> \"Access/permission "
+             "denied\") must cancel and resubmit instead if a job is at risk.",
     )
     parser.add_argument("--cpus-per-task", type=int, default=4)
     parser.add_argument(
